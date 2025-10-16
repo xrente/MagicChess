@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd409c1a6ac77d74a8c853b9a0f96f71, type: 3}
+  m_Name: Bishop_Movement
+  m_EditorClassIdentifier: 
+  allowDiagonal: 1
+  allowStraight: 0
+  allowKnightJump: 0
+  range: 8
+  stopOnCollision: 1
+  forwardOnly: 0

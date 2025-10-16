@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ddd67b661a47b440834999875ed3a9c, type: 3}
+  m_Name: Bishop_Enemy_Staff
+  m_EditorClassIdentifier: 
+  maxHealth: 35
+  armor: 0
+  moveCost: 3
+  attackCost: 2
+  magicResistance: 0
+  speed: 0
+  attackPattern: {fileID: 11400000, guid: e33c2c97589432140915c731e6e312aa, type: 2}
+  movementPattern: {fileID: 11400000, guid: 57b4b9f3e20302e4790c6a10278c2c72, type: 2}
+  prefab: {fileID: 5230877237991687249, guid: 118e5113c4e835548abfd62874ddccd3, type: 3}

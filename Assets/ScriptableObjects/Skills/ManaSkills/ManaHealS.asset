@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f82b8ca5d536bea4a8cce29d1eeeba95, type: 3}
+  m_Name: ManaHealS
+  m_EditorClassIdentifier: 
+  skillID: aoe.mana-heal_v1
+  skillName: ManaHealS
+  description: ManaHealS
+  icon: {fileID: 0}
+  manaCost: 35
+  cooldownTurns: 1
+  initialCooldown: 1
+  canTargetSelf: 1
+  effects:
+  - rid: 7980705419233329211
+  allowAI: 1
+  isUltimate: 0
+  aiPriority: 1
+  straightRadius: 1
+  diagonalRadius: 1
+  affectStraight: 1
+  affectDiagonal: 0
+  waveDamage: 0
+  waveDelay: 0.2
+  references:
+    version: 2
+    RefIds:
+    - rid: 7980705419233329211
+      type: {class: HealEffect, ns: , asm: Assembly-CSharp}
+      data:
+        healAmount: 10

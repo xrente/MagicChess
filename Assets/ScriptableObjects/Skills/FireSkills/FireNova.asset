@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f82b8ca5d536bea4a8cce29d1eeeba95, type: 3}
+  m_Name: FireNova
+  m_EditorClassIdentifier: 
+  skillID: aoe.fire-nova_v1
+  skillName: Fire Nova
+  description: Fire Nova
+  icon: {fileID: 0}
+  manaCost: 25
+  cooldownTurns: 3
+  initialCooldown: 1
+  canTargetSelf: 0
+  effects:
+  - rid: 1552023506531123260
+  straightRadius: 1
+  diagonalRadius: 1
+  affectStraight: 0
+  affectDiagonal: 1
+  waveDamage: 0
+  waveDelay: 0.2
+  references:
+    version: 2
+    RefIds:
+    - rid: 1552023506531123260
+      type: {class: DamageEffect, ns: , asm: Assembly-CSharp}
+      data:
+        damageAmount: 20

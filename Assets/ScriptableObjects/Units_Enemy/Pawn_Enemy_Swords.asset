@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ddd67b661a47b440834999875ed3a9c, type: 3}
+  m_Name: Pawn_Enemy_Swords
+  m_EditorClassIdentifier: 
+  maxHealth: 40
+  armor: 0
+  moveCost: 2
+  attackCost: 2
+  magicResistance: 0
+  speed: 0
+  attackPattern: {fileID: 11400000, guid: 543c09b81d1c0384fbf96e824e389a98, type: 2}
+  movementPattern: {fileID: 11400000, guid: d5fab363bd70bd340959bb8537f0577a, type: 2}
+  prefab: {fileID: 8333501413316052532, guid: 85a2894800b1a4f4a8b4d89844aa7780, type: 3}

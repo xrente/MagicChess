@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e061fd1abc6566441a7acaccbc2ec3ed, type: 3}
+  m_Name: Queen_LSword_Data
+  m_EditorClassIdentifier: 
+  pieceID: queen.lsword_v1
+  pieceName: Queen_LSword
+  pieceType: 4
+  icon: {fileID: 21300000, guid: 6f85fc0193ff2b24890f87db6f40e0da, type: 3}
+  prefab: {fileID: 5487514159362440932, guid: 210fa7638c0469946a63b89dc9156a22, type: 3}
+  stats: {fileID: 11400000, guid: 15e9a290a27bb3943ba50f27b233befd, type: 2}
+  attackPattern: {fileID: 11400000, guid: 4f75f7cb085de6f498f913df82eddfde, type: 2}
+  movementPattern: {fileID: 11400000, guid: 13f01885310bb9f479fc1b4087c12acf, type: 2}
+  possibleSkills:
+  - {fileID: 11400000, guid: 940623c8852331d418af0e68267e618d, type: 2}
+  - {fileID: 11400000, guid: 65dcfcf61f21e3843a202f625a80abdc, type: 2}
+  - {fileID: 11400000, guid: 652350cc81af11b47bff77c89830dc92, type: 2}
+  - {fileID: 11400000, guid: 0521716176fe4334688df42e57c87e90, type: 2}
+  - {fileID: 11400000, guid: 0ac67b2bbbb7c0849bd8e1e30e650116, type: 2}
+  - {fileID: 11400000, guid: 051cd82df5dd7474fa802b394c9ca0da, type: 2}
+  - {fileID: 11400000, guid: 24a545f62a669c04cb147af35d85ff88, type: 2}
+  - {fileID: 11400000, guid: ec5952a6689e425498b1541410354bc8, type: 2}
+  - {fileID: 11400000, guid: a05809a8f5a689648a0c7a01e7f6f5e8, type: 2}
+  possibleUltimates:
+  - {fileID: 11400000, guid: 5778a6d7e91917c4ba53fbfddbef9e92, type: 2}
+  - {fileID: 11400000, guid: 621e423d32472c74d97da6b541aa9482, type: 2}
+  - {fileID: 11400000, guid: 59ec2f9b340c71141acbfc6f10fb931f, type: 2}

@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55a0885b81d0d684484a574ce55ccdcc, type: 3}
+  m_Name: TestSingleUlt
+  m_EditorClassIdentifier: 
+  skillID: ult.single.test-single_v1
+  skillName: TestSingleUlt
+  description: TestSingleUlt
+  icon: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
+  manaCost: 50
+  cooldownTurns: 1
+  initialCooldown: 1
+  canTargetSelf: 0
+  effects:
+  - rid: 7980705394503450682
+  maxCharge: 70
+  chargePerHit: 5
+  chargePerBeingHit: 2
+  chargePerTurn: 25
+  requiresMana: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: 7980705394503450682
+      type: {class: DamageEffect, ns: , asm: Assembly-CSharp}
+      data:
+        damageAmount: 30

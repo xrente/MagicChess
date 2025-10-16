@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f1a8561fda2b6344828f5d41eb1cbf2, type: 3}
+  m_Name: TestAOEUlt
+  m_EditorClassIdentifier: 
+  skillID: ult.aoe.test-aoe_v1
+  skillName: TestAOEUlt
+  description: TestAOEUlt
+  icon: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
+  manaCost: 50
+  cooldownTurns: 1
+  initialCooldown: 1
+  canTargetSelf: 0
+  effects:
+  - rid: 1552023506531123259
+  allowAI: 1
+  isUltimate: 1
+  aiPriority: 5
+  maxCharge: 100
+  chargePerHit: 5
+  chargePerBeingHit: 2
+  chargePerTurn: 25
+  requiresMana: 1
+  straightRadius: 1
+  diagonalRadius: 1
+  affectStraight: 1
+  affectDiagonal: 1
+  waveDamage: 1
+  waveDelay: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: 1552023506531123259
+      type: {class: DamageEffect, ns: , asm: Assembly-CSharp}
+      data:
+        damageAmount: 30
+        attackType: 1

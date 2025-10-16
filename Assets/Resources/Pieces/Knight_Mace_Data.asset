@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e061fd1abc6566441a7acaccbc2ec3ed, type: 3}
+  m_Name: Knight_Mace_Data
+  m_EditorClassIdentifier: 
+  pieceID: knight.mace_v1
+  pieceName: Knight_Mace
+  pieceType: 2
+  icon: {fileID: 21300000, guid: b5a85b4e099ac8846b3e00bd2dbe80eb, type: 3}
+  prefab: {fileID: 3153515426291011177, guid: 42202e5a35c640b49910e62bdb8901e1, type: 3}
+  stats: {fileID: 11400000, guid: 09cacf51560620b48a16e8f00dfca3c1, type: 2}
+  attackPattern: {fileID: 11400000, guid: 08ea59cae416c764ca39120cb5e8f43d, type: 2}
+  movementPattern: {fileID: 11400000, guid: 68ec174135424814e9a7b1c6ef1ec2ab, type: 2}
+  possibleSkills:
+  - {fileID: 11400000, guid: 652350cc81af11b47bff77c89830dc92, type: 2}
+  possibleUltimates: []

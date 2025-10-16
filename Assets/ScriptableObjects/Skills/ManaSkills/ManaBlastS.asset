@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f82b8ca5d536bea4a8cce29d1eeeba95, type: 3}
+  m_Name: ManaBlastS
+  m_EditorClassIdentifier: 
+  skillID: aoe.mana-blast.small_v1
+  skillName: Small mana blast
+  description: Small mana blast
+  icon: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
+  visualProfile: {fileID: 11400000, guid: fb431ec067bd06f45bf60baa363535f1, type: 2}
+  manaCost: 25
+  cooldownTurns: 3
+  initialCooldown: 1
+  canTargetSelf: 0
+  effects:
+  - rid: 1552023498425368638
+  allowAI: 1
+  isUltimate: 0
+  aiPriority: 1
+  straightRadius: 1
+  diagonalRadius: 1
+  affectStraight: 1
+  affectDiagonal: 0
+  waveDamage: 1
+  waveDelay: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: 1552023498425368638
+      type: {class: DamageEffect, ns: , asm: Assembly-CSharp}
+      data:
+        damageAmount: 15
+        attackType: 1

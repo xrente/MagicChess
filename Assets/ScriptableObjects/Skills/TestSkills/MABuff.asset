@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1ed8dfced68db14b918609cdab3871e, type: 3}
+  m_Name: MABuff
+  m_EditorClassIdentifier: 
+  skillID: buff.ma_v1
+  skillName: MABuff
+  description: 
+  icon: {fileID: 0}
+  manaCost: 1
+  cooldownTurns: 0
+  initialCooldown: 0
+  canTargetSelf: 1
+  effects:
+  - rid: 8578981559469342778
+  allowAI: 1
+  isUltimate: 0
+  aiPriority: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: 8578981559469342778
+      type: {class: BuffEffect, ns: , asm: Assembly-CSharp}
+      data:
+        buff: {fileID: 11400000, guid: c7e381783d7185d4f8d09136e688423a, type: 2}

@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e061fd1abc6566441a7acaccbc2ec3ed, type: 3}
+  m_Name: Pawn_Spear_Data
+  m_EditorClassIdentifier: 
+  pieceID: pawn.spear_v1
+  pieceName: Pawn_Spear
+  pieceType: 0
+  icon: {fileID: 21300000, guid: c354343225dff80429d7d23969125a65, type: 3}
+  prefab: {fileID: 1709274066460619408, guid: d88ab8e026afc5141b9bcb57dbc83839, type: 3}
+  stats: {fileID: 11400000, guid: 4c380efea42fc30459cb551b79c33eaf, type: 2}
+  attackPattern: {fileID: 11400000, guid: 4c0380c21b4eb1b49b81a0c1fdcd855c, type: 2}
+  movementPattern: {fileID: 11400000, guid: d5fab363bd70bd340959bb8537f0577a, type: 2}
+  possibleSkills:
+  - {fileID: 11400000, guid: 652350cc81af11b47bff77c89830dc92, type: 2}
+  possibleUltimates: []

@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e061fd1abc6566441a7acaccbc2ec3ed, type: 3}
+  m_Name: Bishop_Staff_Data
+  m_EditorClassIdentifier: 
+  pieceID: bishop.staff_v1
+  pieceName: BishopStaff
+  pieceType: 3
+  icon: {fileID: 21300000, guid: 01b402e8d11914743a56caa230ba88f8, type: 3}
+  prefab: {fileID: 4206397910941091261, guid: 6deabc06e4c2f0741a5c0fd6aa34e8d5, type: 3}
+  stats: {fileID: 11400000, guid: bad0a42abecb8be4988626598ffbf422, type: 2}
+  attackPattern: {fileID: 11400000, guid: e33c2c97589432140915c731e6e312aa, type: 2}
+  movementPattern: {fileID: 11400000, guid: 57b4b9f3e20302e4790c6a10278c2c72, type: 2}
+  possibleSkills:
+  - {fileID: 11400000, guid: 940623c8852331d418af0e68267e618d, type: 2}
+  - {fileID: 11400000, guid: ac41714ca39f7ec4fba5c5904f2191a4, type: 2}
+  - {fileID: 11400000, guid: d853eb738e0d48848a742d489eedf117, type: 2}
+  - {fileID: 11400000, guid: 3cbf16465f3f64a4495cfb0c3c18b823, type: 2}
+  - {fileID: 11400000, guid: 0521716176fe4334688df42e57c87e90, type: 2}
+  - {fileID: 11400000, guid: 65dcfcf61f21e3843a202f625a80abdc, type: 2}
+  - {fileID: 11400000, guid: 0ac67b2bbbb7c0849bd8e1e30e650116, type: 2}
+  - {fileID: 11400000, guid: 33bd136f273eebd4d9b50de545669abe, type: 2}
+  possibleUltimates:
+  - {fileID: 11400000, guid: 5778a6d7e91917c4ba53fbfddbef9e92, type: 2}
+  - {fileID: 11400000, guid: 59ec2f9b340c71141acbfc6f10fb931f, type: 2}
