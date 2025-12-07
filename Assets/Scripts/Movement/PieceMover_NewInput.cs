@@ -314,15 +314,15 @@ public class PieceMover_NewInput : MonoBehaviour
                 if (!TurnManager.Instance.HasEnoughStamina(attacker.GetAttackCost())) return;
 
                 TurnManager.Instance.SpendStamina(attacker.GetAttackCost());
-                LoggerManager.Instance.LogAttack($"{attacker.GetDisplayName()} атакует {enemy.GetDisplayName()} и наносит {attacker.GetDamage()} урона.");
+                LoggerManager.Instance.LogAction($"{attacker.GetDisplayName()} атакует {enemy.GetDisplayName()} и наносит {attacker.GetDamage()} урона.");
 
                 int prevHP = enemy.GetCurrentHealth();
                 // используем тип атаки атакующего (дефолтный из stats)
                 int damage = attacker.GetDamage();
                 AttackType atkType = attacker.GetAttackType();
 
-                //enemy.TakeDamageOfType(damage, atkType);
-                attacker.StartAttack(enemy.gameObject);
+                enemy.TakeDamageOfType(damage, atkType);
+                //attacker.StartAttack(enemy.gameObject);
 
                 // Пополняем заряд только если реально сняли HP
                 if (enemy.GetCurrentHealth() < prevHP)

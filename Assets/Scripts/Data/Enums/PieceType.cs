@@ -9,4 +9,3 @@ public enum PieceType
     Queen = 4,
     King = 5
 }
-

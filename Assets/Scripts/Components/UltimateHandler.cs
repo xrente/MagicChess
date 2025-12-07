@@ -63,6 +63,12 @@ public class UltimateHandler : MonoBehaviour
 
     public bool TryUse(Vector2Int targetPos, TileComponent[,] board)
     {
+        if (GameSettings.Instance != null && !GameSettings.Instance.enableSkills)
+        {
+            LoggerManager.Instance?.LogWarning($"Attempt to use ultimate blocked because skills are disabled.");
+            return false;
+        }
+
         if (!(ultimate is IUltimateSkillInfo u)) return false;
         if (!u.CanBeUsed(owner, currentCharge)) return false;
 

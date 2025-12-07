@@ -73,6 +73,13 @@ public class SkillHandler : MonoBehaviour
 
     public bool TryUse(int index, Vector2Int target, TileComponent[,] board)
     {
+        if (GameSettings.Instance != null && !GameSettings.Instance.enableSkills)
+        {
+            var s = (index >= 0 && index < skills.Count) ? skills[index] : null;
+            LoggerManager.Instance?.LogWarning($"Attempted use of skill '{s?.GetDisplayName() ?? "null"}' but skills are disabled.");
+            return false;
+        }
+
         if (index < 0 || index >= skills.Count)
             return false;
 
@@ -131,12 +138,12 @@ public class SkillHandler : MonoBehaviour
                     {
                         if (targetPiece.team != owner.team)
                         {
-                            LoggerManager.Instance?.LogAttack($"[SkillHandler] Прервано применение '{skill.GetDisplayName()}': бафф '{buffDataSO.buffName}' нельзя применять к противнику {targetPiece.GetDisplayName()}.");
+                            LoggerManager.Instance?.LogWarning($"[SkillHandler] Прервано применение '{skill.GetDisplayName()}': бафф '{buffDataSO.buffName}' нельзя применять к противнику {targetPiece.GetDisplayName()}.");
                             return false;
                         }
                         if (targetPiece == owner && !skill.canTargetSelf)
                         {
-                            LoggerManager.Instance?.LogAttack($"[SkillHandler] Прервано применение '{skill.GetDisplayName()}': скилл не позволяет таргет на себя.");
+                            LoggerManager.Instance?.LogWarning($"[SkillHandler] Прервано применение '{skill.GetDisplayName()}': скилл не позволяет таргет на себя.");
                             return false;
                         }
                     }
@@ -144,7 +151,7 @@ public class SkillHandler : MonoBehaviour
                     {
                         if (targetPiece.team == owner.team)
                         {
-                            LoggerManager.Instance?.LogAttack($"[SkillHandler] Прервано применение '{skill.GetDisplayName()}': дебафф '{buffDataSO.buffName}' нельзя применять к союзнику {targetPiece.GetDisplayName()}.");
+                            LoggerManager.Instance?.LogWarning($"[SkillHandler] Прервано применение '{skill.GetDisplayName()}': дебафф '{buffDataSO.buffName}' нельзя применять к союзнику {targetPiece.GetDisplayName()}.");
                             return false;
                         }
                     }
@@ -191,6 +198,10 @@ public class SkillHandler : MonoBehaviour
 
     public bool CanUse(int index, Vector2Int targetPos, TileComponent[,] board)
     {
+        // если глобально отключено — ни один скилл не доступен
+        if (GameSettings.Instance != null && !GameSettings.Instance.enableSkills)
+            return false;
+
         if (index < 0 || index >= skills.Count) return false;
         SkillSO skill = skills[index];
         if (skill == null) return false;
@@ -243,6 +254,12 @@ public class SkillHandler : MonoBehaviour
 
     public bool TryUseSkill(SkillSO skill, Vector2Int target, TileComponent[,] board)
     {
+        if (GameSettings.Instance != null && !GameSettings.Instance.enableSkills)
+        {
+            LoggerManager.Instance?.LogWarning($"Attempted use of skill '{skill?.GetDisplayName() ?? "null"}' but skills are disabled.");
+            return false;
+        }
+
         if (skill == null) return false;
         // Найдём индекс
         int idx = skills.IndexOf(skill);

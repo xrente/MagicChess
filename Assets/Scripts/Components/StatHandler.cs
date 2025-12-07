@@ -151,7 +151,7 @@ public class StatHandler : MonoBehaviour
         currentHealth += healed;
         OnHealthChanged?.Invoke(currentHealth, maxHPWithBuff);
 
-        LoggerManager.Instance.LogAttack($"{piece.GetDisplayName()} восстановил {healed} HP");
+        LoggerManager.Instance.LogAction($"{piece.GetDisplayName()} восстановил {healed} HP");
     }
 
     public void ClampHealthToEffectiveMax()

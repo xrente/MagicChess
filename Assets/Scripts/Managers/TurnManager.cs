@@ -126,6 +126,15 @@ public class TurnManager : MonoBehaviour
         return teamStamina[currentTeam];
     }
 
+    /// <summary>
+    /// Получить стамину команды (для AI)
+    /// </summary>
+    public int GetTeamStamina(int team)
+    {
+        if (team < 0 || team >= teamStamina.Length) return 0;
+        return teamStamina[team];
+    }
+
     public void ResetTurn()
     {
         currentTeam = 0;

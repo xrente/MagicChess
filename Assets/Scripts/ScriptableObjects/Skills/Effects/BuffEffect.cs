@@ -22,14 +22,14 @@ public class BuffEffect : SkillEffect
             // Запрещаем положительный бафф на вражескую цель
             if (target.team != user.team)
             {
-                LoggerManager.Instance.LogAttack($"[BuffEffect] Нельзя применить бафф '{buff.buffName}' на противника ({target.GetDisplayName()}).");
+                LoggerManager.Instance.LogWarning($"[BuffEffect] Нельзя применить бафф '{buff.buffName}' на противника ({target.GetDisplayName()}).");
                 return;
             }
 
             // Если цель — сам кастер, то разрешаем только если skill.canTargetSelf == true
             if (target == user && !skill.canTargetSelf)
             {
-                LoggerManager.Instance.LogAttack($"[BuffEffect] Скилл '{skill.GetDisplayName()}' не разрешает таргет на себя. Бафф не применён.");
+                LoggerManager.Instance.LogWarning($"[BuffEffect] Скилл '{skill.GetDisplayName()}' не разрешает таргет на себя. Бафф не применён.");
                 return;
             }
 
@@ -40,7 +40,7 @@ public class BuffEffect : SkillEffect
             // дебафф: разрешён только на вражескую цель (включая любые враждебные юниты)
             if (target.team == user.team)
             {
-                LoggerManager.Instance.LogAttack($"[BuffEffect] Нельзя применить дебафф '{buff.buffName}' на союзника ({target.GetDisplayName()}).");
+                LoggerManager.Instance.LogWarning($"[BuffEffect] Нельзя применить дебафф '{buff.buffName}' на союзника ({target.GetDisplayName()}).");
                 return;
             }
         }
@@ -48,7 +48,7 @@ public class BuffEffect : SkillEffect
         // Если дошли сюда — цель корректна, применяем бафф
         var data = buff.ToBuffData();
         target.ApplyBuff(data);
-        LoggerManager.Instance.LogAttack($"{user.GetDisplayName()} применяет {(buff.isPositive ? "бафф" : "дебафф")} '{buff.buffName}' к {target.GetDisplayName()}");
+        LoggerManager.Instance.LogAction($"{user.GetDisplayName()} применяет {(buff.isPositive ? "бафф" : "дебафф")} '{buff.buffName}' к {target.GetDisplayName()}");
 
         // Покажем визуальный попап баффа (если у тебя есть метод ShowBuff)
         FloatingCombatTextManager.Instance?.ShowBuff(target.transform.position, buff.buffName, buff.isPositive, buff.icon);

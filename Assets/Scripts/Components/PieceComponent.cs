@@ -167,7 +167,7 @@ public class PieceComponent : MonoBehaviour
 
     public void Die()
     {
-        LoggerManager.Instance.LogAttack($"{gameObject.name} погиб!");
+        LoggerManager.Instance.LogInfo($"{gameObject.name} погиб!");
 
         if (this is KingComponent)
         {

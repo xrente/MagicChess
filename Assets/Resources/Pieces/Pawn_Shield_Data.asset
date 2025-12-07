@@ -20,6 +20,5 @@ MonoBehaviour:
   stats: {fileID: 11400000, guid: a5e15758ad13e9d4cb8322db989cc430, type: 2}
   attackPattern: {fileID: 11400000, guid: 11d217c9a7f48ac4cb7ddf54a2906698, type: 2}
   movementPattern: {fileID: 11400000, guid: d5fab363bd70bd340959bb8537f0577a, type: 2}
-  possibleSkills:
-  - {fileID: 11400000, guid: affe8aeae78483741aa846b6917ca860, type: 2}
+  possibleSkills: []
   possibleUltimates: []

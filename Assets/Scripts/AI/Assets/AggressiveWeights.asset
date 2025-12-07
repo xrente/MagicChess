@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1026331592e51eb4ca381035b029191d, type: 3}
+  m_Name: AggressiveWeights
+  m_EditorClassIdentifier: Assembly-CSharp::EvaluationWeights
+  KingWeight: 10000
+  QueenWeight: 950
+  RookWeight: 520
+  BishopWeight: 340
+  KnightWeight: 330
+  PawnWeight: 110
+  CenterControl: 0.7
+  PieceDevelopment: 0.4
+  KingSafety: 1.5
+  PawnStructure: 0.1
+  Mobility: 0.15
+  AttackPressure: 0.3
+  DefenseCoverage: 0.1
+  HealthWeight: 0.08
+  StaminaAdvantage: 0.04
+  HangingPiecePenalty: -0.3
+  PieceCoordination: 0.15
+  MateThreat: 6
+  GamePhaseInfluence: 0.6

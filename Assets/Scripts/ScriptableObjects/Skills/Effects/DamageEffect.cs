@@ -12,7 +12,7 @@ public class DamageEffect : SkillEffect
         if (target != null && target.team != user.team)
         {
             target.TakeDamageOfType(damageAmount, attackType);
-            LoggerManager.Instance.LogAttack($"{user.GetDisplayName()} наносит {damageAmount} урона {target.GetDisplayName()} ({attackType})");
+            LoggerManager.Instance.LogAction($"{user.GetDisplayName()} наносит {damageAmount} урона {target.GetDisplayName()} ({attackType})");
         }
     }
 }

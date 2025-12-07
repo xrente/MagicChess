@@ -11,7 +11,7 @@ public class HealEffect : SkillEffect
         if (target != null && target.team == user.team)
         {
             target.Heal(healAmount);
-            LoggerManager.Instance.LogAttack($"{user.GetDisplayName()} лечит {target.GetDisplayName()} на {healAmount} HP");
+            LoggerManager.Instance.LogAction($"{user.GetDisplayName()} лечит {target.GetDisplayName()} на {healAmount} HP");
         }
     }
 }

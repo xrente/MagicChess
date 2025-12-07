@@ -58,6 +58,6 @@ public class GameManager : MonoBehaviour
         FindFirstObjectByType<UIManager>()?.ResetUI();
 
         // —брос лога
-        FindFirstObjectByType<LoggerManager>()?.ClearLog();
+        FindFirstObjectByType<LoggerManager>()?.Clear();
     }
 }
