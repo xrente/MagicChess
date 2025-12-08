@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1026331592e51eb4ca381035b029191d, type: 3}
   m_Name: DefensiveWeights
   m_EditorClassIdentifier: Assembly-CSharp::EvaluationWeights
-  KingWeight: 10000
+  KingWeight: 1000
   QueenWeight: 850
   RookWeight: 480
   BishopWeight: 320

@@ -6,6 +6,8 @@ using UnityEngine;
 /// </summary>
 public class GameState
 {
+    public static GameState Instance;
+
     // Размер доски (8x8 как в шахматах)
     public const int BOARD_SIZE = 8;
 
@@ -39,6 +41,11 @@ public class GameState
         TeamStamina = new int[2];
         AllPieces = new List<PieceState>();
         TurnNumber = 0;
+    }
+
+    void Awake()
+    {
+        Instance = this;
     }
 
     /// <summary>
@@ -220,9 +227,6 @@ public class GameState
                 //    // Скиллы отключены для ВКР
                 //    break;
         }
-
-        // После хода меняем команду и восстанавливаем стамину
-        EndTurn();
 
         // Обновляем статус игры
         UpdateGameStatus();

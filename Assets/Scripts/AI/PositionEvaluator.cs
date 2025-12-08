@@ -592,7 +592,7 @@ public class PositionEvaluator
     /// <summary>
     /// ѕодсчитать вражеских фигур р€дом с позицией
     /// </summary>
-    private int CountEnemyPiecesNear(GameState state, Vector2Int position, int team, int radius)
+    public int CountEnemyPiecesNear(GameState state, Vector2Int position, int team, int radius)
     {
         int count = 0;
         int opponentTeam = 1 - team;

@@ -12,14 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 283266fc1c9d39446ae5b718fd97cbcc, type: 3}
   m_Name: AIConfig1
   m_EditorClassIdentifier: Assembly-CSharp::AIConfigSO
-  strategy: 1
-  actionDelay: 0.35
+  strategy: 0
+  actionDelay: 0.1
   evaluationWeights: {fileID: 11400000, guid: e7a6a2c6822f4c64698aef10afd59f7d, type: 2}
-  searchDepth: 3
-  timeLimitMs: 2000
+  searchDepth: 2
+  timeLimitMs: 700
   useIterativeDeepening: 1
   useTranspositionTable: 1
   enableSkillUsage: 0
-  planningDepth: 4
-  maxActionsPerTurn: 6
+  planningDepth: 2
+  maxActionsPerTurn: 4
   fallbackToSimple: 1

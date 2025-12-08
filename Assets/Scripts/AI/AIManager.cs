@@ -184,6 +184,8 @@ public class AIManager : MonoBehaviour
             advancedAI.useTranspositionTable = activeSettings.UseTranspositionTable;
             advancedAI.enableSkillUsage = activeSettings.EnableSkillUsage;
             advancedAI.actionDelay = activeSettings.ActionDelay;
+            // Сформируем короткую строку конфигурации
+            string cfg = $"Minimax_d{activeSettings.SearchDepth}_tt{activeSettings.UseTranspositionTable}_id{activeSettings.UseIterativeDeepening}";
 
             Debug.Log($"AdvancedAI initialized for team {activeSettings.Team}, " +
                      $"depth {activeSettings.SearchDepth}, " +
@@ -348,16 +350,13 @@ public class AIManager : MonoBehaviour
             yield break;
         }
 
-        // Сбрасываем историю в начале хода
-        advancedAI.ResetHistoryForNewTurn();
-
         LoggerManager.Instance?.LogInfo($"=== MINIMAX TURN START (Team: {activeSettings.Team}) ===", "AIManager");
 
         // Захватываем текущее состояние
         advancedAI.CaptureCurrentState();
 
         // Настраиваем параметры планирования
-        int planningDepth = 3; // На сколько ходов вперед думать
+        int planningDepth = aiConfig.planningDepth; // На сколько ходов вперед думать
         int maxActions = CalculateMaxActionsBasedOnStamina();
 
         // Получаем план на несколько ходов
@@ -372,15 +371,15 @@ public class AIManager : MonoBehaviour
 
         LoggerManager.Instance?.LogInfo($"Executing {turnPlan.Count} planned actions (thought {planningDepth} moves ahead)", "AIManager");
 
-        // Выполняем план
+        // Выполняем план (заменяем прежнюю логику)
         int actionsExecuted = 0;
-        foreach (var move in turnPlan)
+        for (int p = 0; p < turnPlan.Count; p++)
         {
             // Проверяем, что все еще наш ход
             if (TurnManager.Instance.currentTeam != activeSettings.Team)
             {
                 LoggerManager.Instance?.LogWarning("Turn changed during AI execution!");
-                yield break;
+                break;
             }
 
             // Проверяем стамину
@@ -390,10 +389,24 @@ public class AIManager : MonoBehaviour
                 break;
             }
 
-            LoggerManager.Instance?.LogInfo($"Executing planned action {actionsExecuted + 1}/{turnPlan.Count}: {move}", "AIManager");
+            // Обновляем состояние перед поиском
+            advancedAI.CaptureCurrentState();
 
-            // Выполняем ход
-            yield return advancedAI.ExecuteSingleMove(move);
+            // Запускаем поиск и берем SearchInfo (содержит BestMove, NodesVisited, SearchTime и т.д.)
+            var searchInfo = advancedAI.FindBestMove();
+            if (searchInfo == null || searchInfo.BestMove.Equals(default(GameMove)))
+            {
+                LoggerManager.Instance?.LogWarning("Minimax returned no move during plan execution, breaking.");
+                break;
+            }
+
+            var chosenMove = searchInfo.BestMove;
+
+            LoggerManager.Instance?.LogInfo($"Executing planned action {actionsExecuted + 1}/{turnPlan.Count}: {chosenMove}", "AIManager");
+
+            // Выполняем ход используя найденный SearchInfo (ExecuteBestMove уже есть).
+            yield return advancedAI.ExecuteBestMove(searchInfo);
+
             actionsExecuted++;
 
             // Пауза между действиями
@@ -451,106 +464,18 @@ public class AIManager : MonoBehaviour
     {
         int stamina = TurnManager.Instance.GetCurrentStamina();
 
-        // Оценка: средняя стоимость хода ~4 стамины
-        int estimatedActions = Mathf.Max(1, stamina / 4);
+        // Оценка минимальной стоимости действия (если у всех фигур minCost == 1, то 1)
+        int minCostPerAction = 1;
+        var allPieces = BoardManager.Instance.GetAllPiecesForTeam(activeSettings.Team)
+                            .Select(go => go.GetComponent<PieceComponent>())
+                            .Where(p => p != null);
+        foreach (var p in allPieces)
+            minCostPerAction = Mathf.Min(minCostPerAction, Mathf.Max(1, Mathf.Min(p.GetMoveCost(), p.GetAttackCost())));
 
-        // Ограничиваем сверху для производительности
-        return Mathf.Min(estimatedActions, 5); // Максимум 5 действий за ход
-    }
+        int estimatedActions = Mathf.Max(1, stamina / Mathf.Max(1, minCostPerAction));
 
-    /// <summary>
-    /// Найти расстояние до ближайшего врага
-    /// </summary>
-    private float FindNearestDistance(PieceComponent piece, List<PieceComponent> enemies)
-    {
-        float minDist = float.MaxValue;
-        foreach (var enemy in enemies)
-        {
-            float dist = Vector2Int.Distance(piece.boardPosition, enemy.boardPosition);
-            if (dist < minDist) minDist = dist;
-        }
-        return minDist == float.MaxValue ? 100f : minDist;
-    }
-
-    /// <summary>
-    /// Проверить, находится ли фигура в зоне атаки любого врага
-    /// </summary>
-    private bool IsInAttackRangeOfAny(PieceComponent piece, List<PieceComponent> enemies)
-    {
-        foreach (var enemy in enemies)
-        {
-            if (IsTargetInAttackRange(enemy, piece)) // Проверяем, может ли враг атаковать эту фигуру
-                return true;
-        }
-        return false;
-    }
-
-    /// <summary>
-    /// Вспомогательная корутина для движения (исправляет проблему с yield return)
-    /// </summary>
-    private IEnumerator TryMoveTowardsEnemySimpleCoroutine(PieceComponent piece, PieceComponent targetEnemy)
-    {
-        yield return StartCoroutine(TryMoveTowardsEnemySimple(piece, targetEnemy));
-    }
-
-    /// <summary>
-    /// Исправленная версия TryMoveTowardsEnemySimple (без bool возврата)
-    /// </summary>
-    private IEnumerator TryMoveTowardsEnemySimple(PieceComponent piece, PieceComponent targetEnemy)
-    {
-        if (!TurnManager.Instance.HasEnoughStamina(piece.GetMoveCost()))
-        {
-            LoggerManager.Instance?.LogWarning($"Not enough stamina for move: {piece.GetDisplayName()}", "SimpleAI");
-            yield break;
-        }
-
-        var availableTiles = piece.GetAvailableTiles(piece.boardPosition, BoardManager.Instance.board);
-        TileComponent bestTile = null;
-        float bestDist = float.MaxValue;
-        Vector2Int targetPos = targetEnemy.boardPosition;
-
-        foreach (var obj in availableTiles)
-        {
-            if (obj == null) continue;
-            TileComponent tile = obj.GetComponent<TileComponent>();
-            if (tile == null) continue;
-
-            // Пропускаем занятые клетки
-            if (tile.currentPiece != null && tile.currentPiece != piece.gameObject) continue;
-            if (tile.boardPosition == piece.boardPosition) continue;
-
-            float dist = Vector2Int.Distance(tile.boardPosition, targetPos);
-            if (dist < bestDist)
-            {
-                bestDist = dist;
-                bestTile = tile;
-            }
-        }
-
-        if (bestTile != null)
-        {
-            // Выполняем движение
-            TurnManager.Instance.SpendStamina(piece.GetMoveCost());
-
-            Vector2Int prevPos = piece.boardPosition;
-            TileComponent prevTile = BoardManager.Instance.FindTileByPosition(prevPos);
-
-            LoggerManager.Instance?.LogAction($"simple move {prevPos} -> {bestTile.boardPosition}", piece.GetDisplayName());
-
-            Vector3 targetWorld = bestTile.transform.position;
-            targetWorld.y = piece.transform.position.y;
-            piece.SetPosition(targetWorld, 1.1f);
-
-            if (prevTile != null && prevTile.currentPiece == piece.gameObject)
-                prevTile.currentPiece = null;
-
-            bestTile.currentPiece = piece.gameObject;
-            piece.hasMoved = true;
-        }
-        else
-        {
-            LoggerManager.Instance?.LogInfo($"No valid move found for {piece.GetDisplayName()}", "SimpleAI");
-        }
+        // Ограничиваем сверху для производительности, но увеличим предел
+        return Mathf.Min(estimatedActions, 10); // теперь максимум 10 действий (или подберите значение)
     }
 
     /// <summary>
@@ -695,41 +620,6 @@ public class AIManager : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// Попытаться использовать навыки (упрощенная версия)
-    /// </summary>
-    //private bool TryUseSkills(PieceComponent pc)
-    //{
-    //    // Упрощенная версия использования навыков
-    //    // Можно расширить при необходимости
-    //
-    //    if (pc.Skills == null || pc.Ultimates == null) return false;
-    //
-    //    // Проверяем ультимейты
-    //    if (pc.Ultimates.CanUse())
-    //    {
-    //        // Ищем цель для ульты
-    //        var enemies = BoardManager.Instance.GetAllPiecesForTeam(1 - activeSettings.Team)
-    //            .Select(go => go.GetComponent<PieceComponent>())
-    //            .Where(e => e != null && e.IsAlive)
-    //            .ToList();
-    //
-    //        foreach (var enemy in enemies)
-    //        {
-    //            // Простая логика - используем ульту на первого найденного врага
-    //            bool used = pc.Ultimates.TryUse(enemy.boardPosition, BoardManager.Instance.board);
-    //            if (used)
-    //            {
-    //                pc.hasMoved = true;
-    //                LoggerManager.Instance?.LogAction($"used ultimate on {enemy.GetDisplayName()}", pc.GetDisplayName());
-    //                return true;
-    //            }
-    //        }
-    //    }
-    //
-    //    return false;
-    //}
-
     private PieceComponent FindNearest(PieceComponent from, List<PieceComponent> candidates)
     {
         PieceComponent best = null;
@@ -765,343 +655,6 @@ public class AIManager : MonoBehaviour
             if (tc.boardPosition == target.boardPosition) return true;
         }
         return false;
-    }
-
-    private bool IsInsideBoard(Vector2Int pos)
-    {
-        var mover = PieceMover_NewInput.Instance;
-        if (mover == null || mover.board == null) return false;
-        return pos.x >= 0 && pos.x < mover.board.GetLength(0) && pos.y >= 0 && pos.y < mover.board.GetLength(1);
-    }
-
-    // В AIManager (помести в класс)
-    private bool IsInsideBoard(Vector2Int pos, TileComponent[,] board)
-    {
-        var mover = PieceMover_NewInput.Instance;
-        if (mover == null || mover.board == null) return false;
-        return pos.x >= 0 && pos.x < board.GetLength(0) && pos.y >= 0 && pos.y < board.GetLength(1);
-    }
-
-    private bool IsPosWithinAttackPattern(PieceComponent user, Vector2Int castPos, TileComponent[,] board, bool includeSelf)
-    {
-        if (user == null || user.data == null || user.data.attackPattern == null) return true; // если нет паттерна — позволяем
-        var atk = user.data.attackPattern.GetAttackableTiles(user.boardPosition, board, user.team, includeSelf);
-        if (atk == null || atk.Count == 0) return false;
-        foreach (var go in atk)
-        {
-            if (go == null) continue;
-            var tc = go.GetComponent<TileComponent>();
-            if (tc == null) continue;
-            if (tc.boardPosition == castPos) return true;
-        }
-        return false;
-    }
-
-    /// <summary>
-    /// Возвращает набор возможных позиций кастования (castPos) для того, чтобы при касте скилл
-    /// попал по цели targetPos. Работает для твоих типов скиллов: AOE, Linear, SingleTarget.
-    /// </summary>
-    private List<Vector2Int> GetCandidateCastPositionsForTarget(SkillSO skill, PieceComponent user, Vector2Int targetPos, TileComponent[,] board, HashSet<Vector2Int> attackableSet = null)
-    {
-        var result = new List<Vector2Int>();
-        if (skill == null || user == null || board == null) return result;
-
-        bool UseSet() => attackableSet != null;
-
-        int w = board.GetLength(0);
-        int h = board.GetLength(1);
-
-        // Локальный helper: проверка позиции с учётом attackableSet (если он есть) или fallback
-        bool PositionAllowed(Vector2Int pos)
-        {
-            if (!IsInsideBoard(pos, board)) return false;
-            if (UseSet()) return attackableSet.Contains(pos);
-            return IsPosWithinAttackPattern(user, pos, board, skill.canTargetSelf);
-        }
-
-        // --- Single-target: просто целевая клетка (учитываем canTargetSelf внутри CanUse) ---
-        if (skill is SingleTargetSkillSO || skill is SingleTargetUltimateSkillSO)
-        {
-            if (PositionAllowed(targetPos))
-                result.Add(targetPos);
-            return result;
-        }
-
-        // --- AOE (центральный + радиальные вдоль 4+-4 диагоналей) ---
-        if (skill is AOESkillSO aoe)
-        {
-            // Добавляем сам центр, если разрешено
-            if (PositionAllowed(targetPos))
-                result.Add(targetPos);
-
-            Vector2Int[] straightDirs = { Vector2Int.up, Vector2Int.down, Vector2Int.left, Vector2Int.right };
-            Vector2Int[] diagonalDirs = { new Vector2Int(1, 1), new Vector2Int(-1, 1), new Vector2Int(1, -1), new Vector2Int(-1, -1) };
-
-            if (aoe.affectStraight)
-            {
-                int r = Mathf.Max(0, aoe.straightRadius);
-                foreach (var dir in straightDirs)
-                {
-                    for (int i = 1; i <= r; i++)
-                    {
-                        var pos = targetPos - dir * i;
-                        if (!IsInsideBoard(pos, board)) break;
-                        if (!PositionAllowed(pos)) continue;
-                        result.Add(pos);
-                    }
-                }
-            }
-
-            if (aoe.affectDiagonal)
-            {
-                int r = Mathf.Max(0, aoe.diagonalRadius);
-                foreach (var dir in diagonalDirs)
-                {
-                    for (int i = 1; i <= r; i++)
-                    {
-                        var pos = targetPos - dir * i;
-                        if (!IsInsideBoard(pos, board)) break;
-                        if (!PositionAllowed(pos)) continue;
-                        result.Add(pos);
-                    }
-                }
-            }
-
-            return result.Distinct().ToList();
-        }
-
-        // AOEUltimateSkillSO (аналогично)
-        if (skill is AOEUltimateSkillSO aoeUlt)
-        {
-            if (PositionAllowed(targetPos)) result.Add(targetPos);
-
-            Vector2Int[] straightDirs = { Vector2Int.up, Vector2Int.down, Vector2Int.left, Vector2Int.right };
-            Vector2Int[] diagonalDirs = { new Vector2Int(1, 1), new Vector2Int(-1, 1), new Vector2Int(1, -1), new Vector2Int(-1, -1) };
-
-            if (aoeUlt.affectStraight)
-            {
-                int r = Mathf.Max(0, aoeUlt.straightRadius);
-                foreach (var dir in straightDirs)
-                {
-                    for (int i = 1; i <= r; i++)
-                    {
-                        var pos = targetPos - dir * i;
-                        if (!IsInsideBoard(pos, board)) break;
-                        if (!PositionAllowed(pos)) continue;
-                        result.Add(pos);
-                    }
-                }
-            }
-
-            if (aoeUlt.affectDiagonal)
-            {
-                int r = Mathf.Max(0, aoeUlt.diagonalRadius);
-                foreach (var dir in diagonalDirs)
-                {
-                    for (int i = 1; i <= r; i++)
-                    {
-                        var pos = targetPos - dir * i;
-                        if (!IsInsideBoard(pos, board)) break;
-                        if (!PositionAllowed(pos)) continue;
-                        result.Add(pos);
-                    }
-                }
-            }
-
-            return result.Distinct().ToList();
-        }
-
-        // --- Linear AOE:
-        if (skill is LinearAOESkillSO linear)
-        {
-            Vector2Int start = user.boardPosition;
-            Vector2Int delta = targetPos - start;
-
-            Vector2Int dir;
-            if (linear.allowDiagonal)
-            {
-                dir = new Vector2Int(Mathf.Clamp(delta.x, -1, 1), Mathf.Clamp(delta.y, -1, 1));
-                if (dir == Vector2Int.zero) return result;
-            }
-            else
-            {
-                if (Mathf.Abs(delta.x) >= Mathf.Abs(delta.y))
-                    dir = new Vector2Int(Mathf.Clamp(delta.x, -1, 1), 0);
-                else
-                    dir = new Vector2Int(0, Mathf.Clamp(delta.y, -1, 1));
-                if (dir == Vector2Int.zero) return result;
-            }
-
-            bool isDiag = (Mathf.Abs(dir.x) == 1 && Mathf.Abs(dir.y) == 1);
-            int effectiveLen = isDiag ? linear.diagonalLength : linear.length;
-
-            int dist = Mathf.Max(Mathf.Abs(delta.x), Mathf.Abs(delta.y));
-            if (dist >= 1 && dist <= effectiveLen)
-            {
-                if (PositionAllowed(targetPos))
-                    result.Add(targetPos);
-            }
-            return result.Distinct().ToList();
-        }
-
-        // Linear ultimate
-        if (skill is LinearAOEUltimateSkillSO linearUlt)
-        {
-            Vector2Int start = user.boardPosition;
-            Vector2Int delta = targetPos - start;
-
-            Vector2Int dir;
-            if (linearUlt.allowDiagonal)
-            {
-                dir = new Vector2Int(Mathf.Clamp(delta.x, -1, 1), Mathf.Clamp(delta.y, -1, 1));
-                if (dir == Vector2Int.zero) return result;
-            }
-            else
-            {
-                if (Mathf.Abs(delta.x) >= Mathf.Abs(delta.y))
-                    dir = new Vector2Int(Mathf.Clamp(delta.x, -1, 1), 0);
-                else
-                    dir = new Vector2Int(0, Mathf.Clamp(delta.y, -1, 1));
-                if (dir == Vector2Int.zero) return result;
-            }
-
-            bool isDiag = (Mathf.Abs(dir.x) == 1 && Mathf.Abs(dir.y) == 1);
-            int effectiveLen = isDiag ? linearUlt.diagonalLength : linearUlt.length;
-
-            int dist = Mathf.Max(Mathf.Abs(delta.x), Mathf.Abs(delta.y));
-            if (dist >= 1 && dist <= effectiveLen)
-            {
-                if (PositionAllowed(targetPos))
-                    result.Add(targetPos);
-            }
-            return result.Distinct().ToList();
-        }
-
-        // fallback
-        if (PositionAllowed(targetPos)) result.Add(targetPos);
-        return result.Distinct().ToList();
-    }
-
-    /// <summary>
-    /// Оценивает ожидаемый урон от скилла для одной цели (суммирует все DamageEffect.damageAmount).
-    /// Если в скилле нет DamageEffect'ов, возвращает owner.GetDamage() как fallback.
-    /// </summary>
-    private int EstimateSkillDamage(SkillSO skill, PieceComponent owner)
-    {
-        if (skill == null) return 0;
-
-        // Если есть эффекты DamageEffect — суммируем их damageAmount (простая оценка)
-        if (skill.effects != null && skill.effects.Count > 0)
-        {
-            int total = skill.effects
-                .OfType<DamageEffect>()     // using System.Linq уже должен быть в файле
-                .Sum(d => d != null ? d.damageAmount : 0);
-
-            if (total > 0) return total;
-        }
-
-        // fallback — используем базовый урон юнита
-        return owner != null ? owner.GetDamage() : 0;
-    }
-
-    // -------------------- НОВОЕ: эвристика / помощники для AI --------------------
-
-    /// <summary>
-    /// Оценивает кандидатное применение скилла/ульт (чем больше — тем лучше).
-    /// affected — список поражаемых тайлов для данного castPos (skill.GetAffectedTiles).
-    /// basePriority — базовый приоритет из SkillSO.aiPriority (и +200 если ульта).
-    /// </summary>
-    private int EvaluateCandidate(SkillSO skill, PieceComponent pc, Vector2Int castPos, List<TileComponent> affected, int basePriority, TileComponent[,] board)
-    {
-        if (pc == null || affected == null) return basePriority;
-
-        int enemiesHit = 0;
-        int alliesHit = 0;
-        int kills = 0;
-        int sumEnemyValue = 0;
-
-        // Оцениваем ожидаемый урон от скилла (на одну цель)
-        int estDamage = EstimateSkillDamage(skill, pc);
-
-        foreach (var t in affected)
-        {
-            if (t == null || t.currentPiece == null) continue;
-            var tp = t.currentPiece.GetComponent<PieceComponent>();
-            if (tp == null || !tp.IsAlive) continue;
-
-            if (tp.team != pc.team)
-            {
-                enemiesHit++;
-                sumEnemyValue += GetUnitValue(tp);
-                if (tp.GetCurrentHealth() <= estDamage)
-                    kills++;
-            }
-            else
-            {
-                alliesHit++;
-            }
-        }
-
-        // Риск — сколько вражеских юнитов вокруг castPos (8-окрестность)
-        int retaliation = CountEnemiesNearPosition(castPos, pc.team, board);
-
-        float hpRatio = (pc.GetMaxHealth() > 0) ? (float)pc.GetCurrentHealth() / pc.GetMaxHealth() : 1f;
-        bool lowHP = hpRatio < 0.30f;
-
-        int score = basePriority;
-        score += enemiesHit * weightEnemies;
-        score += kills * weightKills;
-        score += sumEnemyValue * weightValue;
-        score -= alliesHit * weightAlliesPenalty;
-        score -= retaliation * weightRetaliation;
-        if (skill.isUltimate) score += weightUltimateBonus;
-        if (lowHP) score -= weightLowHpPenalty;
-
-        if (enemiesHit == 0 && alliesHit > 0)
-            score -= 100;
-
-        return score;
-    }
-
-    /// <summary>
-    /// Простейшая эвристическая "ценность" юнита. Король/важ. юниты более ценны.
-    /// Подставляй свои правила (KingComponent, теги, типы и т.д.)
-    /// </summary>
-    private int GetUnitValue(PieceComponent pc)
-    {
-        if (pc == null) return 0;
-        // Если есть специальный тип KingComponent — делаем большой вес
-        if (pc is KingComponent) return 200;
-        // Можно добавить другие типы (Rook, Queen) по большей ценности
-        // fallback — стандартное значение
-        return 30;
-    }
-
-    /// <summary>
-    /// Считает количество вражеских юнитов в соседних клетках (8-окрестность) от pos.
-    /// Это грубая оценка того, сколько может "отвечать" на наступление.
-    /// </summary>
-    private int CountEnemiesNearPosition(Vector2Int pos, int myTeam, TileComponent[,] board)
-    {
-        if (board == null) return 0;
-        int maxX = board.GetLength(0);
-        int maxY = board.GetLength(1);
-        int count = 0;
-        for (int dx = -1; dx <= 1; dx++)
-        {
-            for (int dy = -1; dy <= 1; dy++)
-            {
-                if (dx == 0 && dy == 0) continue;
-                int nx = pos.x + dx;
-                int ny = pos.y + dy;
-                if (nx < 0 || nx >= maxX || ny < 0 || ny >= maxY) continue;
-                var tile = board[nx, ny];
-                if (tile == null || tile.currentPiece == null) continue;
-                var pc = tile.currentPiece.GetComponent<PieceComponent>();
-                if (pc != null && pc.IsAlive && pc.team != myTeam) count++;
-            }
-        }
-        return count;
     }
 
     // Оценка приоритета юнита для хода

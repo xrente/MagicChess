@@ -1,5 +1,4 @@
-﻿// AdvancedAI.cs - новый файл
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -27,8 +26,11 @@ public class AdvancedAI : MonoBehaviour
     private bool isInitialized = false;
     private GameState currentState;
 
-    private MoveHistory moveHistory = new MoveHistory();
+    private MoveHistory moveHistory;
     private SimpleStrategicGoals strategicGoals = new SimpleStrategicGoals();
+
+    private const float KING_CHECK_PENALTY = 20000f; // очень большой штраф — ход, приводящий к шаху, крайне нежелателен
+    private const float ATTACK_ON_KING_PENALTY = 4000f; // штраф за каждую потенциальную атаку на короля
 
     void Awake()
     {
@@ -158,9 +160,6 @@ public class AdvancedAI : MonoBehaviour
                 LoggerManager.Instance?.LogWarning($"Unsupported move type: {move.Type}", "AdvancedAI");
                 yield break;
         }
-
-        // Записываем в историю
-        moveHistory.RecordMove(piece.GetInstanceID(), move.From, move.To);
     }
 
     // Также нужно обновить существующий ExecuteBestMove чтобы использовать ту же логику:
@@ -173,28 +172,6 @@ public class AdvancedAI : MonoBehaviour
         }
 
         yield return ExecuteSingleMove(searchInfo.BestMove);
-    }
-
-    // В методе оценки хода добавляем штраф:
-    private float EvaluateMoveWithHistory(GameMove move, GameState state, int team)
-    {
-        float score = EvaluateMoveBasic(move, state, team);
-        score += GetMovementGoalBonus(state.GetPieceAt(move.From), move.To, state, team);
-
-        // Добавляем штрафы из истории
-        var piece = state.GetPieceAt(move.From);
-        if (piece != null)
-        {
-            // Штраф за бесполезные движения
-            float historyPenalty = moveHistory.GetUselessMovePenalty(piece.Id, move.To);
-            score += historyPenalty;
-
-            // Дополнительный штраф если фигура только что была на этой клетке
-            if (moveHistory.WasRecentlyAtPosition(piece.Id, move.To))
-                score -= 20f;
-        }
-
-        return score;
     }
 
     // В AdvancedAI.cs добавляем:
@@ -483,7 +460,7 @@ public class AdvancedAI : MonoBehaviour
         //attacker.StartAttack(target.gameObject);
 
         // Ждем немного для анимации
-        yield return new WaitForSeconds(0.5f);
+        //yield return new WaitForSeconds(0.5f);
 
         // Применяем урон
         target.TakeDamageOfType(damage, atkType);
@@ -565,22 +542,6 @@ public class AdvancedAI : MonoBehaviour
         }
 
         return isValid;
-    }
-
-    private bool IsValidKnightAttack(PieceComponent knight, Vector2Int targetPos)
-    {
-        if (knight.data.pieceType != PieceType.Knight) return true;
-
-        // КОНЬ АТАКУЕТ КАК ПЕШКА (по вашим правилам)
-
-        if (knight.data.attackPattern == null)
-        {
-            LoggerManager.Instance?.LogError($"Конь {knight.GetDisplayName()} не имеет AttackPattern!", "KnightValidation");
-            return false;
-        }
-
-        // Используем те же правила, что и для пешки
-        return IsValidPawnAttack(knight, targetPos);
     }
 
     /// <summary>
@@ -1149,57 +1110,6 @@ public class AdvancedAI : MonoBehaviour
     }
 
     /// <summary>
-    /// Сгенерировать перспективные последовательности ходов
-    /// </summary>
-    private List<List<GameMove>> GeneratePromisingSequences(GameState state, int team, int sequenceLength, int numSequences)
-    {
-        var allSequences = new List<List<GameMove>>();
-
-        // Получаем лучшие одиночные ходы
-        var bestSingleMoves = GetBestSingleMoves(state, team, 5);
-
-        // Для каждого хорошего первого хода строим продолжение
-        foreach (var firstMove in bestSingleMoves)
-        {
-            // Симулируем первый ход
-            var stateAfterFirst = state.Clone();
-            stateAfterFirst.ApplyMove(firstMove);
-
-            // Ищем хорошие вторые ходы
-            var secondMoves = GetBestSingleMoves(stateAfterFirst, team, 3);
-
-            foreach (var secondMove in secondMoves)
-            {
-                var sequence = new List<GameMove> { firstMove, secondMove };
-
-                // Если нужна более длинная последовательность
-                if (sequenceLength > 2)
-                {
-                    var stateAfterSecond = stateAfterFirst.Clone();
-                    stateAfterSecond.ApplyMove(secondMove);
-
-                    var thirdMoves = GetBestSingleMoves(stateAfterSecond, team, 2);
-                    if (thirdMoves.Count > 0)
-                    {
-                        sequence.Add(thirdMoves[0]);
-                    }
-                }
-
-                allSequences.Add(sequence);
-
-                // Ограничиваем количество
-                if (allSequences.Count >= numSequences)
-                    break;
-            }
-
-            if (allSequences.Count >= numSequences)
-                break;
-        }
-
-        return allSequences;
-    }
-
-    /// <summary>
     /// Получить лучшие одиночные ходы
     /// </summary>
     private List<GameMove> GetBestSingleMoves(GameState state, int team, int count)
@@ -1209,8 +1119,7 @@ public class AdvancedAI : MonoBehaviour
 
         foreach (var move in moves)
         {
-            float score = EvaluateMoveWithHistory(move, state, team);
-            scoredMoves.Add((move, score));
+            scoredMoves.Add((move, 20f));
         }
 
         // Сортировка по убыванию
@@ -1219,41 +1128,58 @@ public class AdvancedAI : MonoBehaviour
         return scoredMoves.Take(count).Select(x => x.move).ToList();
     }
 
-    // Добавляем метод для сброса истории в начале хода:
-    public void ResetHistoryForNewTurn()
+    /// <summary>
+    /// Оценивает штраф за ухудшение безопасности короля после применения хода.
+    /// Возвращает >=0 — чем больше, тем хуже ход.
+    /// Работает с вашей моделью: team — int (0/1), использует MoveGenerator.IsKingInCheck и GenerateAttackPositions.
+    /// </summary>
+    private float EvaluateKingSafetyPenalty(GameState state, GameMove candidateMove, int aiTeam)
     {
-        moveHistory.ResetForNewTurn();
+        // Клонируем состояние, чтобы не портить оригинал
+        GameState sim = state.Clone();
+
+        // Применяем ход в симуляции (в вашем ApplyMove EndTurn, надеюсь, уже убран для симуляции).
+        sim.ApplyMove(candidateMove);
+
+        // Если короля нет — большой штраф (или мат)
+        PieceState king = null;
+        foreach (var p in sim.GetPiecesForTeam(aiTeam))
+        {
+            if (p.Type == PieceType.King)
+            {
+                king = p;
+                break;
+            }
+        }
+        if (king == null)
+            return KING_CHECK_PENALTY;
+
+        // Если после хода король под шахом — большой штраф
+        if (MoveGenerator.IsKingInCheck(sim, aiTeam))
+            return KING_CHECK_PENALTY;
+
+        // Иначе считаем, сколько вражеских атак направлено на клетку с королём
+        int opponentTeam = 1 - aiTeam;
+        int attacks = CountAttacksOnSquare(sim, king.Position, opponentTeam);
+
+        return attacks * ATTACK_ON_KING_PENALTY;
     }
 
     /// <summary>
-    /// Оценить качество последовательности ходов
+    /// Подсчитывает, сколько атакующих позиций противник имеет на клетку pos.
+    /// Использует GenerateAttackPositions для каждой вражеской фигуры.
     /// </summary>
-    private float EvaluateSequenceQuality(List<GameMove> sequence, GameState initialState, int team)
+    private int CountAttacksOnSquare(GameState state, Vector2Int pos, int opponentTeam)
     {
-        float quality = 0f;
-
-        // Бонус за согласованность ходов (одна фигура делает несколько полезных ходов)
-        var pieceIds = new HashSet<int>();
-        foreach (var move in sequence)
+        int count = 0;
+        var oppPieces = state.GetPiecesForTeam(opponentTeam);
+        foreach (var opp in oppPieces)
         {
-            var piece = initialState.GetPieceAt(move.From);
-            if (piece != null)
-            {
-                if (pieceIds.Contains(piece.Id))
-                    quality += 5f; // Бонус за использование той же фигуры
-                else
-                    pieceIds.Add(piece.Id);
-            }
+            if (!opp.IsAlive) continue;
+            var attacks = MoveGenerator.GenerateAttackPositions(state, opp);
+            if (attacks.Contains(pos)) count++;
         }
-
-        // Бонус за разнообразие (разные фигуры)
-        if (pieceIds.Count > 1)
-            quality += 3f;
-
-        // Бонус за короткие эффективные последовательности
-        quality += (10f / sequence.Count); // Чем короче, тем лучше
-
-        return quality;
+        return count;
     }
 
     /// <summary>

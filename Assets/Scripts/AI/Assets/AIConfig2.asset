@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 283266fc1c9d39446ae5b718fd97cbcc, type: 3}
+  m_Name: AIConfig2
+  m_EditorClassIdentifier: Assembly-CSharp::AIConfigSO
+  strategy: 0
+  actionDelay: 0.1
+  evaluationWeights: {fileID: 11400000, guid: 3c098c4805ced9d45922d0cea6b02e4f, type: 2}
+  searchDepth: 2
+  timeLimitMs: 700
+  useIterativeDeepening: 1
+  useTranspositionTable: 1
+  enableSkillUsage: 0
+  planningDepth: 2
+  maxActionsPerTurn: 4
+  fallbackToSimple: 1

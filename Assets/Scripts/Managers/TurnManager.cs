@@ -7,7 +7,7 @@ public class TurnManager : MonoBehaviour
     public static TurnManager Instance;
 
     public int currentTeam = 0;
-    private int[] teamStamina = new int[2];
+    public int[] teamStamina = new int[2];
     public int maxStamina = 15;
     public int staminaGainPerTurn = 5;
     public int manaGainPerTurn = 15;
@@ -44,7 +44,7 @@ public class TurnManager : MonoBehaviour
 
     public void BeginGame()
     {
-        currentTeam = 0;
+        currentTeam = 1;
 
         teamStamina[0] = 10; // стартовое значение белых
         teamStamina[1] = 12; // можно 0, но для теста = 10

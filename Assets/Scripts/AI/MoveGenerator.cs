@@ -647,6 +647,23 @@ public static class MoveGenerator
     }
 
     /// <summary>
+    /// Считает, сколько атакующих ходов (псевдо-атак) у opponentTeam попадают на клетку pos в данном состоянии.
+    /// Использует GenerateAttackPositions для каждой вражеской фигуры.
+    /// </summary>
+    public static int CountAttacksOnSquare(GameState state, Vector2Int pos, int opponentTeam)
+    {
+        int count = 0;
+        var oppPieces = state.GetPiecesForTeam(opponentTeam);
+        foreach (var opp in oppPieces)
+        {
+            if (!opp.IsAlive) continue;
+            var attacks = GenerateAttackPositions(state, opp);
+            if (attacks.Contains(pos)) count++;
+        }
+        return count;
+    }
+
+    /// <summary>
     /// Отфильтровать ходы, оставив только легальные (не ведущие к шаху)
     /// </summary>
     public static List<GameMove> GetLegalMoves(GameState state, int team)

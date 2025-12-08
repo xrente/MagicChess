@@ -5041,6 +5041,8 @@ GameObject:
   - component: {fileID: 437286311}
   - component: {fileID: 437286312}
   - component: {fileID: 437286313}
+  - component: {fileID: 437286314}
+  - component: {fileID: 437286315}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -5094,6 +5096,36 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   gameOver: 0
+--- !u!114 &437286314
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 437286310}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2ae85df42cce8943aa47fc980d26d08, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MoveHistoryManager
+--- !u!114 &437286315
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 437286310}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f8b57d5816976548b9bd95058b057d0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ExportManager
+  currentGameId: 
+  moveIndex: 0
+  nodesPerMove: 
+  timePerMove: []
+  whiteConfig: human
+  blackConfig: ai
 --- !u!1 &442492785
 GameObject:
   m_ObjectHideFlags: 0
@@ -6760,9 +6792,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   currentTeam: 0
+  teamStamina: 0000000000000000
   maxStamina: 20
   staminaGainPerTurn: 7
-  manaGainPerTurn: 15
+  manaGainPerTurn: 0
   team0Units: []
   team1Units: []
   testMode: 0
@@ -7846,12 +7879,12 @@ MonoBehaviour:
   useConfigSO: 1
   aiConfig: {fileID: 11400000, guid: 71ea251c214802248911779f28ea88cd, type: 2}
   minimaxWeights: {fileID: 11400000, guid: e7a6a2c6822f4c64698aef10afd59f7d, type: 2}
-  minimaxDepth: 3
-  minimaxTimeLimit: 2000
+  minimaxDepth: 2
+  minimaxTimeLimit: 700
   useIterativeDeepening: 1
   useTranspositionTable: 1
   enableSkillUsage: 0
-  actionDelay: 0.5
+  actionDelay: 0.2
   weightEnemies: 18
   weightKills: 160
   weightValue: 8
@@ -13909,7 +13942,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5110d258bfc0b4c448c8d650ffad6176, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxMessages: 500
+  maxMessages: 1000
   OnLogAdded:
     m_PersistentCalls:
       m_Calls: []
@@ -16648,8 +16681,8 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1253242827}
   m_HandleRect: {fileID: 1253242826}
   m_Direction: 2
-  m_Value: 1
-  m_Size: 1
+  m_Value: 0
+  m_Size: 0.5
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -18061,13 +18094,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e43bd5906b7822478174ceeb90246bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EvaluatorTester
-  aggressiveWeightsAsset: {fileID: 11400000, guid: 3c098c4805ced9d45922d0cea6b02e4f, type: 2}
-  defensiveWeightsAsset: {fileID: 11400000, guid: e7a6a2c6822f4c64698aef10afd59f7d, type: 2}
-  balancedWeightsAsset: {fileID: 11400000, guid: e7e66e657269bfc47b867d057bdfabad, type: 2}
-  createRuntimeWeights: 0
-  aggressiveWeights: {fileID: 0}
-  defensiveWeights: {fileID: 0}
-  balancedWeights: {fileID: 0}
 --- !u!4 &1336164793
 Transform:
   m_ObjectHideFlags: 0
@@ -25767,6 +25793,7 @@ Transform:
   - {fileID: 521890581}
   - {fileID: 1534486022}
   - {fileID: 621312064}
+  - {fileID: 2142114766}
   - {fileID: 549489654}
   - {fileID: 734987013}
   - {fileID: 1867872687}
@@ -27577,6 +27604,68 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2136297594}
   m_CullTransparentMesh: 1
+--- !u!1 &2142114765
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2142114766}
+  - component: {fileID: 2142114767}
+  m_Layer: 0
+  m_Name: AIManager2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2142114766
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2142114765}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1963485707}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2142114767
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2142114765}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7617433d6ee9dcb41b26463716904164, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AIManager
+  aiTeam: 0
+  strategy: 1
+  useConfigSO: 1
+  aiConfig: {fileID: 11400000, guid: 758739919e8913941b4f0653ae188f03, type: 2}
+  minimaxWeights: {fileID: 11400000, guid: 3c098c4805ced9d45922d0cea6b02e4f, type: 2}
+  minimaxDepth: 2
+  minimaxTimeLimit: 700
+  useIterativeDeepening: 1
+  useTranspositionTable: 1
+  enableSkillUsage: 0
+  actionDelay: 0.2
+  weightEnemies: 18
+  weightKills: 160
+  weightValue: 8
+  weightAlliesPenalty: 140
+  weightRetaliation: 28
+  weightLowHpPenalty: 220
+  weightUltimateBonus: 90
 --- !u!1001 &2103450196869113695
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -12,6 +12,7 @@ public class MinimaxAI
     private bool useIterativeDeepening;
     private float timeLimit; // в миллисекундах
     private bool useTranspositionTable;
+    private MoveHistory moveHistory;
 
     // Для статистики и логирования
     private int nodesEvaluated;
@@ -19,6 +20,13 @@ public class MinimaxAI
     private int alphaBetaCutoffs;
     private int transpositionHits;
     private Stopwatch searchTimer;
+
+    // MinimaxAI.cs — поля класса (вверху)
+    private const float KING_CHECK_PENALTY = 20000f;
+    private const float ATTACK_ON_KING_PENALTY = 4000f;
+
+    private float UNDO_MOVE_PENALTY = 200f;
+    private float REPEAT_MOVE_PENALTY = 150f;
 
     // Таблица транспозиций для оптимизации
     private Dictionary<ulong, TranspositionEntry> transpositionTable;
@@ -45,6 +53,8 @@ public class MinimaxAI
                    $"Cutoffs: {AlphaBetaCutoffs}, TT Hits: {TranspositionHits}";
         }
     }
+
+    public SearchInfo LastSearchInfo { get; private set; }  // exposes last finished search info
 
     /// <summary>
     /// Запись в таблице транспозиций
@@ -74,14 +84,15 @@ public class MinimaxAI
     /// <param name="timeLimitMs">Лимит времени в миллисекундах</param>
     /// <param name="useTT">Использовать таблицу транспозиций</param>
     public MinimaxAI(PositionEvaluator evaluator, int depth = 3,
-                    bool iterativeDeepening = true, float timeLimitMs = 2000f,
-                    bool useTT = true)
+                bool iterativeDeepening = true, float timeLimitMs = 2000f,
+                bool useTT = true, MoveHistory history = null)
     {
         this.evaluator = evaluator;
         this.maxDepth = depth;
         this.useIterativeDeepening = iterativeDeepening;
         this.timeLimit = timeLimitMs;
         this.useTranspositionTable = useTT;
+        this.moveHistory = history;
 
         if (useTT)
         {
@@ -423,6 +434,7 @@ public class MinimaxAI
                                      int team, GameMove previousBestMove)
     {
         var scoredMoves = new List<(GameMove move, float score)>();
+        float baseEval = evaluator.Evaluate(state, team);
 
         foreach (var move in moves)
         {
@@ -472,6 +484,58 @@ public class MinimaxAI
                 score += 50f - centerDistance * 10f;
             }
 
+            // Симулируем ход на копии состояния (Clone + ApplyMove)
+            var simState = state.Clone();
+            simState.ApplyMove(move);
+
+            // cheapScore (дельта оценки)
+            float cheapDelta = evaluator.Evaluate(simState, team) - baseEval;
+            score += cheapDelta; // относительная прибавка/штраф
+
+            // history penalty (если доступна история)
+            if (moveHistory != null)
+            {
+                float historyPenalty = moveHistory.GetUselessMovePenalty(move.PieceId, move.To);
+                score += historyPenalty;
+                if (moveHistory.WasRecentlyAtPosition(move.PieceId, move.To))
+                    score -= UNDO_MOVE_PENALTY;
+            }
+
+            //int lookback = 2; // проверяем последние 4 хода
+            //if (moveHistory != null)
+            //{
+            //    int countSame = 0;
+            //    for (int i = moveHistory.Count - 1; i >= 0 && i >= moveHistory.Count - lookback; --i)
+            //    {
+            //        var h = moveHistory[i];
+            //        if (h.From == move.From && h.To == move.To) countSame++;
+            //    }
+            //    if (countSame > 0)
+            //    {
+            //        score -= REPEAT_MOVE_PENALTY * countSame;
+            //    }
+            //}
+
+            // 3) king-safety penalty
+            if (MoveGenerator.IsKingInCheck(simState, team))
+            {
+                // Если после хода наш король под шахом — строгий штраф
+                score -= KING_CHECK_PENALTY;
+            }
+            else
+            {
+                var kingBefore = FindKingPosition(state, team);
+                var kingAfter = FindKingPosition(simState, team);
+                if (kingBefore.HasValue && kingAfter.HasValue && kingBefore.Value == kingAfter.Value)
+                {
+                    int beforeEnemies = CountEnemyPiecesNear(state, kingBefore.Value, team, 2);
+                    int afterEnemies = CountEnemyPiecesNear(simState, kingAfter.Value, team, 2);
+                    int diff = afterEnemies - beforeEnemies;
+                    if (diff > 0)
+                        score -= diff * ATTACK_ON_KING_PENALTY;
+                }
+            }
+
             // 5. Ходы, которые улучшают позицию
             // (упрощенная эвристика - можно улучшить)
             score += Random.Range(-10f, 10f); // Немного случайности для разнообразия
@@ -489,6 +553,25 @@ public class MinimaxAI
         }
 
         return result;
+    }
+
+    private Vector2Int? FindKingPosition(GameState s, int team)
+    {
+        foreach (var p in s.GetPiecesForTeam(team))
+            if (p.Type == PieceType.King) return p.Position;
+        return null;
+    }
+
+    private int CountEnemyPiecesNear(GameState s, Vector2Int pos, int team, int radius)
+    {
+        int cnt = 0;
+        foreach (var enemy in s.GetOpponentPieces(team))
+        {
+            if (!enemy.IsAlive) continue;
+            float d = Vector2Int.Distance(pos, enemy.Position);
+            if (d <= radius) cnt++;
+        }
+        return cnt;
     }
 
     /// <summary>
