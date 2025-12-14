@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: Pawn_Spear_Stats
   m_EditorClassIdentifier: 
   maxHealth: 35
-  armor: 0
   damage: 15
-  maxMana: 15
+  maxMana: 0
+  attackType: 0
   moveCost: 2
   attackCost: 2
+  physicalResistance: 0
   magicResistance: 0
-  speed: 0

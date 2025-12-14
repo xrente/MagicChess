@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 283266fc1c9d39446ae5b718fd97cbcc, type: 3}
   m_Name: AIConfig1
   m_EditorClassIdentifier: Assembly-CSharp::AIConfigSO
-  strategy: 0
+  strategy: 1
   actionDelay: 0.1
   evaluationWeights: {fileID: 11400000, guid: e7a6a2c6822f4c64698aef10afd59f7d, type: 2}
   searchDepth: 2

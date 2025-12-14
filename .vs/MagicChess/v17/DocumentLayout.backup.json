@@ -3,56 +3,64 @@
   "WorkspaceRootPath": "D:\\Program Files\\Unity\\Projects\\MagicChess\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|D:\\Program Files\\Unity\\Projects\\MagicChess\\assets\\scripts\\managers\\movehistorymanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\managers\\movehistorymanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|D:\\Program Files\\Unity\\Projects\\MagicChess\\assets\\scripts\\ai\\gamestate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\ai\\gamestate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|D:\\Program Files\\Unity\\Projects\\MagicChess\\assets\\scripts\\ai\\advancedai.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\ai\\advancedai.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|D:\\Program Files\\Unity\\Projects\\MagicChess\\assets\\scripts\\ai\\minimaxai.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\ai\\minimaxai.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|d:\\program files\\unity\\projects\\magicchess\\assets\\scripts\\ai\\datacollector.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\ai\\datacollector.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|D:\\Program Files\\Unity\\Projects\\MagicChess\\assets\\scripts\\ai\\aimanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\ai\\aimanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|D:\\Program Files\\Unity\\Projects\\MagicChess\\assets\\scripts\\managers\\turnmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\managers\\turnmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|D:\\Program Files\\Unity\\Projects\\MagicChess\\assets\\scripts\\ai\\piecestate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\ai\\piecestate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|D:\\Program Files\\Unity\\Projects\\MagicChess\\assets\\scripts\\managers\\boardmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\managers\\boardmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|D:\\Program Files\\Unity\\Projects\\MagicChess\\assets\\scripts\\ai\\advancedai.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\ai\\advancedai.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|D:\\Program Files\\Unity\\Projects\\MagicChess\\assets\\scripts\\managers\\gamemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\managers\\gamemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|D:\\Program Files\\Unity\\Projects\\MagicChess\\assets\\scripts\\ui\\uimanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\ui\\uimanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|D:\\Program Files\\Unity\\Projects\\MagicChess\\assets\\scripts\\ai\\gamestate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\ai\\gamestate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|D:\\Program Files\\Unity\\Projects\\MagicChess\\assets\\scripts\\ai\\positionevaluator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\ai\\positionevaluator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|D:\\Program Files\\Unity\\Projects\\MagicChess\\assets\\scripts\\data\\enums\\piecetype.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\data\\enums\\piecetype.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|D:\\Program Files\\Unity\\Projects\\MagicChess\\assets\\scripts\\managers\\loggermanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\managers\\loggermanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|D:\\Program Files\\Unity\\Projects\\MagicChess\\assets\\scripts\\ai\\movehistory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\ai\\movehistory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|D:\\Program Files\\Unity\\Projects\\MagicChess\\assets\\scripts\\ai\\aiconfigso.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\ai\\aiconfigso.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|D:\\Program Files\\Unity\\Projects\\MagicChess\\assets\\scripts\\ai\\simplestrategicgoals.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\ai\\simplestrategicgoals.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|D:\\Program Files\\Unity\\Projects\\MagicChess\\assets\\scripts\\ai\\movehistory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\ai\\movehistory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|D:\\Program Files\\Unity\\Projects\\MagicChess\\assets\\scripts\\managers\\turnmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\managers\\turnmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|D:\\Program Files\\Unity\\Projects\\MagicChess\\assets\\scripts\\managers\\boardmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\managers\\boardmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|d:\\program files\\unity\\projects\\magicchess\\assets\\scripts\\components\\piececomponent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\components\\piececomponent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|D:\\Program Files\\Unity\\Projects\\MagicChess\\assets\\scripts\\ai\\minimaxai.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\ai\\minimaxai.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|D:\\Program Files\\Unity\\Projects\\MagicChess\\assets\\scripts\\ai\\positionevaluator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\ai\\positionevaluator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|D:\\Program Files\\Unity\\Projects\\MagicChess\\assets\\scripts\\ai\\movegenerator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -63,6 +71,10 @@
       "RelativeMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\ai\\gamemove.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|D:\\Program Files\\Unity\\Projects\\MagicChess\\assets\\scripts\\ai\\piecestate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\ai\\piecestate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|D:\\Program Files\\Unity\\Projects\\MagicChess\\assets\\scripts\\ai\\evaluationweights.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\ai\\evaluationweights.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -71,28 +83,24 @@
       "RelativeMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\ai\\evaluationweightseditor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|D:\\Program Files\\Unity\\Projects\\MagicChess\\assets\\scripts\\ai\\aiconfigso.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\ai\\aiconfigso.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|D:\\Program Files\\Unity\\Projects\\MagicChess\\assets\\scripts\\scriptableobjects\\attackpatternso.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\scriptableobjects\\attackpatternso.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|D:\\Program Files\\Unity\\Projects\\MagicChess\\assets\\scripts\\data\\enums\\piecetype.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\data\\enums\\piecetype.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|D:\\Program Files\\Unity\\Projects\\MagicChess\\assets\\scripts\\movement\\knightmovementpatternso.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\movement\\knightmovementpatternso.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|D:\\Program Files\\Unity\\Projects\\MagicChess\\assets\\scripts\\ui\\floatingcombattext2.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\ui\\floatingcombattext2.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|D:\\Program Files\\Unity\\Projects\\MagicChess\\assets\\scripts\\movement\\piecemover_newinput.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\movement\\piecemover_newinput.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|D:\\Program Files\\Unity\\Projects\\MagicChess\\assets\\scripts\\components\\piececomponent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\components\\piececomponent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|D:\\Program Files\\Unity\\Projects\\MagicChess\\assets\\scripts\\ui\\uimanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\ui\\uimanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|D:\\Program Files\\Unity\\Projects\\MagicChess\\assets\\scripts\\movement\\knightmovementpatternso.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\movement\\knightmovementpatternso.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|D:\\Program Files\\Unity\\Projects\\MagicChess\\assets\\scripts\\movement\\movementpattern.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -145,10 +153,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|D:\\Program Files\\Unity\\Projects\\MagicChess\\assets\\scripts\\scriptableobjects\\skillprofile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\scriptableobjects\\skillprofile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|D:\\Program Files\\Unity\\Projects\\MagicChess\\assets\\scripts\\managers\\loggermanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\managers\\loggermanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|D:\\Program Files\\Unity\\Projects\\MagicChess\\assets\\scripts\\ui\\logpanel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -213,10 +217,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|D:\\Program Files\\Unity\\Projects\\MagicChess\\assets\\scripts\\ui\\unitinfopanel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\ui\\unitinfopanel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|D:\\Program Files\\Unity\\Projects\\MagicChess\\assets\\scripts\\ui\\floatingcombattext2.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\ui\\floatingcombattext2.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{F395C251-43DD-0A7A-E0D9-32C6BDC92B6B}|Assembly-CSharp.csproj|D:\\Program Files\\Unity\\Projects\\MagicChess\\assets\\scripts\\managers\\floatingcombattextmanager2.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -295,51 +295,54 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "MoveHistoryManager.cs",
-              "DocumentMoniker": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\Managers\\MoveHistoryManager.cs",
-              "RelativeDocumentMoniker": "Assets\\Scripts\\Managers\\MoveHistoryManager.cs",
-              "ToolTip": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\Managers\\MoveHistoryManager.cs",
-              "RelativeToolTip": "Assets\\Scripts\\Managers\\MoveHistoryManager.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAkAAAAAAAAAA==",
+              "Title": "DataCollector.cs",
+              "DocumentMoniker": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\AI\\DataCollector.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\AI\\DataCollector.cs",
+              "ToolTip": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\AI\\DataCollector.cs",
+              "RelativeToolTip": "Assets\\Scripts\\AI\\DataCollector.cs",
+              "ViewState": "AgIAAIsAAAAAAAAAAAAvwJsAAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-08T09:48:19.387Z",
+              "WhenOpened": "2025-12-09T10:44:08.732Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 9,
               "Title": "SimpleStrategicGoals.cs",
               "DocumentMoniker": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\AI\\SimpleStrategicGoals.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\AI\\SimpleStrategicGoals.cs",
               "ToolTip": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\AI\\SimpleStrategicGoals.cs",
               "RelativeToolTip": "Assets\\Scripts\\AI\\SimpleStrategicGoals.cs",
-              "ViewState": "AgIAAH8AAAAAAAAAAAAUwJMAAAAUAAAAAAAAAA==",
+              "ViewState": "AgIAAH8AAAAAAAAAAAAUwJAAAAAtAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-07T17:18:26.271Z"
+              "WhenOpened": "2025-12-07T17:18:26.271Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 7,
               "Title": "MoveHistory.cs",
               "DocumentMoniker": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\AI\\MoveHistory.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\AI\\MoveHistory.cs",
               "ToolTip": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\AI\\MoveHistory.cs",
               "RelativeToolTip": "Assets\\Scripts\\AI\\MoveHistory.cs",
-              "ViewState": "AgIAAHUAAAAAAAAAAAAUwI0AAAAXAAAAAAAAAA==",
+              "ViewState": "AgIAAHUAAAAAAAAAAAAUwIUAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-07T17:05:42.751Z"
+              "WhenOpened": "2025-12-07T17:05:42.751Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 17,
+              "DocumentIndex": 8,
               "Title": "AIConfigSO.cs",
               "DocumentMoniker": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\AI\\AIConfigSO.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\AI\\AIConfigSO.cs",
               "ToolTip": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\AI\\AIConfigSO.cs",
               "RelativeToolTip": "Assets\\Scripts\\AI\\AIConfigSO.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAfAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAApAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-07T14:38:09.285Z"
+              "WhenOpened": "2025-12-07T14:38:09.285Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -349,85 +352,88 @@
               "RelativeDocumentMoniker": "Assets\\Scripts\\AI\\AdvancedAI.cs",
               "ToolTip": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\AI\\AdvancedAI.cs",
               "RelativeToolTip": "Assets\\Scripts\\AI\\AdvancedAI.cs",
-              "ViewState": "AgIAAJsAAAAAAAAAAAAEwLMAAAAnAAAAAAAAAA==",
+              "ViewState": "AgIAAJcAAAAAAAAAAAAqwKcAAABQAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-07T14:30:06.077Z"
+              "WhenOpened": "2025-12-07T14:30:06.077Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 1,
               "Title": "AIManager.cs",
               "DocumentMoniker": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\AI\\AIManager.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\AI\\AIManager.cs",
               "ToolTip": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\AI\\AIManager.cs",
               "RelativeToolTip": "Assets\\Scripts\\AI\\AIManager.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAkAAAAAAAAAA==",
+              "ViewState": "AgIAAM0AAAAAAAAAAAAvwPMAAAAyAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-20T14:57:05.394Z"
+              "WhenOpened": "2025-09-20T14:57:05.394Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 16,
+              "DocumentIndex": 19,
               "Title": "EvaluationWeightsEditor.cs",
               "DocumentMoniker": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\AI\\EvaluationWeightsEditor.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\AI\\EvaluationWeightsEditor.cs",
               "ToolTip": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\AI\\EvaluationWeightsEditor.cs",
               "RelativeToolTip": "Assets\\Scripts\\AI\\EvaluationWeightsEditor.cs",
-              "ViewState": "AgIAAB8AAAAAAAAAAAAUwCoAAAA2AAAAAAAAAA==",
+              "ViewState": "AgIAAB8AAAAAAAAAAAAUwCsAAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-12-07T13:41:43.249Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 17,
               "Title": "PieceState.cs",
               "DocumentMoniker": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\AI\\PieceState.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\AI\\PieceState.cs",
               "ToolTip": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\AI\\PieceState.cs",
               "RelativeToolTip": "Assets\\Scripts\\AI\\PieceState.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAADYAAAA9AAAAAAAAAA==",
+              "ViewState": "AgIAACQAAAAAAAAAAAAUwDUAAAARAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-12-07T13:12:31.163Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 4,
               "Title": "GameState.cs",
               "DocumentMoniker": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\AI\\GameState.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\AI\\GameState.cs",
               "ToolTip": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\AI\\GameState.cs",
               "RelativeToolTip": "Assets\\Scripts\\AI\\GameState.cs",
-              "ViewState": "AgIAALwBAAAAAAAAAAAmwMkBAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAFoAAAAAAAAAAAAvwHYAAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-07T13:03:57.648Z"
+              "WhenOpened": "2025-12-07T13:03:57.648Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 16,
               "Title": "GameMove.cs",
               "DocumentMoniker": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\AI\\GameMove.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\AI\\GameMove.cs",
               "ToolTip": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\AI\\GameMove.cs",
               "RelativeToolTip": "Assets\\Scripts\\AI\\GameMove.cs",
-              "ViewState": "AgIAAA4AAAAAAAAAAAAUwCIAAAAaAAAAAAAAAA==",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAUwBwAAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-12-07T13:15:56.677Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 15,
               "Title": "MoveGenerator.cs",
               "DocumentMoniker": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\AI\\MoveGenerator.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\AI\\MoveGenerator.cs",
               "ToolTip": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\AI\\MoveGenerator.cs",
               "RelativeToolTip": "Assets\\Scripts\\AI\\MoveGenerator.cs",
-              "ViewState": "AgIAAJkCAAAAAAAAAAAUwKgCAAA1AAAAAAAAAA==",
+              "ViewState": "AgIAAJkCAAAAAAAAAAAUwKoCAAAlAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-12-07T13:04:02.831Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
+              "DocumentIndex": 18,
               "Title": "EvaluationWeights.cs",
               "DocumentMoniker": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\AI\\EvaluationWeights.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\AI\\EvaluationWeights.cs",
@@ -439,31 +445,31 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 14,
               "Title": "PositionEvaluator.cs",
               "DocumentMoniker": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\AI\\PositionEvaluator.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\AI\\PositionEvaluator.cs",
               "ToolTip": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\AI\\PositionEvaluator.cs",
               "RelativeToolTip": "Assets\\Scripts\\AI\\PositionEvaluator.cs",
-              "ViewState": "AgIAAGYCAAAAAAAAAAAUwG4CAAASAAAAAAAAAA==",
+              "ViewState": "AgIAAGYCAAAAAAAAAAAUwHYCAAA+AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-12-07T13:34:38.363Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 13,
               "Title": "MinimaxAI.cs",
               "DocumentMoniker": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\AI\\MinimaxAI.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\AI\\MinimaxAI.cs",
               "ToolTip": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\AI\\MinimaxAI.cs",
               "RelativeToolTip": "Assets\\Scripts\\AI\\MinimaxAI.cs",
-              "ViewState": "AgIAAEcCAAAAAAAAAAAUwGwCAAAFAAAAAAAAAA==",
+              "ViewState": "AgIAAFYCAAAAAAAAAAAUwGcCAAAlAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-12-07T13:34:59.013Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 18,
+              "DocumentIndex": 20,
               "Title": "AttackPatternSO.cs",
               "DocumentMoniker": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\ScriptableObjects\\AttackPatternSO.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\ScriptableObjects\\AttackPatternSO.cs",
@@ -475,19 +481,20 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 19,
+              "DocumentIndex": 5,
               "Title": "PieceType.cs",
               "DocumentMoniker": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\Data\\Enums\\PieceType.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Data\\Enums\\PieceType.cs",
               "ToolTip": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\Data\\Enums\\PieceType.cs",
               "RelativeToolTip": "Assets\\Scripts\\Data\\Enums\\PieceType.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAANAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAMAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-07T12:37:22.876Z"
+              "WhenOpened": "2025-12-07T12:37:22.876Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 40,
+              "DocumentIndex": 41,
               "Title": "AttackType.cs",
               "DocumentMoniker": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\Data\\Enums\\AttackType.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Data\\Enums\\AttackType.cs",
@@ -499,7 +506,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 20,
+              "DocumentIndex": 24,
               "Title": "KnightMovementPatternSO.cs",
               "DocumentMoniker": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\Movement\\KnightMovementPatternSO.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Movement\\KnightMovementPatternSO.cs",
@@ -511,7 +518,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 23,
+              "DocumentIndex": 25,
               "Title": "MovementPattern.cs",
               "DocumentMoniker": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\Movement\\MovementPattern.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Movement\\MovementPattern.cs",
@@ -523,7 +530,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 24,
+              "DocumentIndex": 26,
               "Title": "MovementPatternSO.cs",
               "DocumentMoniker": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\ScriptableObjects\\MovementPatternSO.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\ScriptableObjects\\MovementPatternSO.cs",
@@ -535,7 +542,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 39,
+              "DocumentIndex": 40,
               "Title": "TileComponent.cs",
               "DocumentMoniker": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\Components\\TileComponent.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Components\\TileComponent.cs",
@@ -547,7 +554,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 38,
+              "DocumentIndex": 39,
               "Title": "GameSettings.cs",
               "DocumentMoniker": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\Managers\\GameSettings.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Managers\\GameSettings.cs",
@@ -559,7 +566,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 37,
+              "DocumentIndex": 38,
               "Title": "LogPanel.cs",
               "DocumentMoniker": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\UI\\LogPanel.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\UI\\LogPanel.cs",
@@ -571,19 +578,20 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 36,
+              "DocumentIndex": 6,
               "Title": "LoggerManager.cs",
               "DocumentMoniker": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\Managers\\LoggerManager.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Managers\\LoggerManager.cs",
               "ToolTip": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\Managers\\LoggerManager.cs",
               "RelativeToolTip": "Assets\\Scripts\\Managers\\LoggerManager.cs",
-              "ViewState": "AgIAAFMAAAAAAAAAAAAUwF8AAAAFAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAGMAAAApAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-06T18:07:47.468Z"
+              "WhenOpened": "2025-12-06T18:07:47.468Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 35,
+              "DocumentIndex": 37,
               "Title": "SkillProfile.cs",
               "DocumentMoniker": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\ScriptableObjects\\SkillProfile.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\ScriptableObjects\\SkillProfile.cs",
@@ -595,7 +603,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 34,
+              "DocumentIndex": 36,
               "Title": "AttackProfile.cs",
               "DocumentMoniker": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\ScriptableObjects\\AttackProfile.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\ScriptableObjects\\AttackProfile.cs",
@@ -607,7 +615,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 33,
+              "DocumentIndex": 35,
               "Title": "VFXManager.cs",
               "DocumentMoniker": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\Animations\u0026VFX\\VFXManager.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Animations\u0026VFX\\VFXManager.cs",
@@ -619,7 +627,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 32,
+              "DocumentIndex": 34,
               "Title": "AttackAnimator.cs",
               "DocumentMoniker": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\Animations\u0026VFX\\AttackAnimator.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Animations\u0026VFX\\AttackAnimator.cs",
@@ -631,31 +639,32 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 21,
+              "DocumentIndex": 22,
               "Title": "PieceMover_NewInput.cs",
               "DocumentMoniker": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\Movement\\PieceMover_NewInput.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Movement\\PieceMover_NewInput.cs",
               "ToolTip": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\Movement\\PieceMover_NewInput.cs",
               "RelativeToolTip": "Assets\\Scripts\\Movement\\PieceMover_NewInput.cs",
-              "ViewState": "AgIAAIQBAAAAAAAAAAAmwKoBAAAvAAAAAAAAAA==",
+              "ViewState": "AgIAAIQBAAAAAAAAAAAmwKsBAAAeAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-06-24T07:43:29.984Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 22,
+              "DocumentIndex": 12,
               "Title": "PieceComponent.cs",
               "DocumentMoniker": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\Components\\PieceComponent.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Components\\PieceComponent.cs",
               "ToolTip": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\Components\\PieceComponent.cs",
               "RelativeToolTip": "Assets\\Scripts\\Components\\PieceComponent.cs",
-              "ViewState": "AgIAAMkBAAAAAAAAAAAUwNQBAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAJMAAAAAAAAAAAAwwKkAAABGAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-08-27T08:24:08.876Z"
+              "WhenOpened": "2025-08-27T08:24:08.876Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 25,
+              "DocumentIndex": 27,
               "Title": "SkillSO.cs",
               "DocumentMoniker": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\ScriptableObjects\\Skills\\SkillSO.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\ScriptableObjects\\Skills\\SkillSO.cs",
@@ -667,7 +676,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 48,
+              "DocumentIndex": 49,
               "Title": "SkillEffect.cs",
               "DocumentMoniker": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\ScriptableObjects\\Skills\\SkillEffect.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\ScriptableObjects\\Skills\\SkillEffect.cs",
@@ -679,7 +688,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 31,
+              "DocumentIndex": 33,
               "Title": "DamageEffect.cs",
               "DocumentMoniker": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\ScriptableObjects\\Skills\\Effects\\DamageEffect.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\ScriptableObjects\\Skills\\Effects\\DamageEffect.cs",
@@ -691,7 +700,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 44,
+              "DocumentIndex": 45,
               "Title": "BuffEffect.cs",
               "DocumentMoniker": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\ScriptableObjects\\Skills\\Effects\\BuffEffect.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\ScriptableObjects\\Skills\\Effects\\BuffEffect.cs",
@@ -703,7 +712,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 43,
+              "DocumentIndex": 44,
               "Title": "HealEffect.cs",
               "DocumentMoniker": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\ScriptableObjects\\Skills\\Effects\\HealEffect.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\ScriptableObjects\\Skills\\Effects\\HealEffect.cs",
@@ -715,7 +724,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 42,
+              "DocumentIndex": 43,
               "Title": "SkillHandler.cs",
               "DocumentMoniker": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\Components\\SkillHandler.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Components\\SkillHandler.cs",
@@ -727,7 +736,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 45,
+              "DocumentIndex": 46,
               "Title": "UltimateHandler.cs",
               "DocumentMoniker": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\Components\\UltimateHandler.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Components\\UltimateHandler.cs",
@@ -739,7 +748,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 41,
+              "DocumentIndex": 42,
               "Title": "BuffHandler.cs",
               "DocumentMoniker": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\Combat\\BuffHandler.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Combat\\BuffHandler.cs",
@@ -751,7 +760,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 47,
+              "DocumentIndex": 48,
               "Title": "BuffSO.cs",
               "DocumentMoniker": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\ScriptableObjects\\Skills\\BuffSO.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\ScriptableObjects\\Skills\\BuffSO.cs",
@@ -763,7 +772,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 46,
+              "DocumentIndex": 47,
               "Title": "BuffData.cs",
               "DocumentMoniker": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\Combat\\BuffData.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Combat\\BuffData.cs",
@@ -787,19 +796,19 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 53,
+              "DocumentIndex": 21,
               "Title": "FloatingCombatText2.cs",
               "DocumentMoniker": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\UI\\FloatingCombatText2.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\UI\\FloatingCombatText2.cs",
               "ToolTip": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\UI\\FloatingCombatText2.cs",
               "RelativeToolTip": "Assets\\Scripts\\UI\\FloatingCombatText2.cs",
-              "ViewState": "AgIAALkAAAAAAAAAAAAswM4AAAANAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAABkAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-09-25T06:36:14.392Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 11,
               "Title": "BoardManager.cs",
               "DocumentMoniker": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\Managers\\BoardManager.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Managers\\BoardManager.cs",
@@ -807,7 +816,8 @@
               "RelativeToolTip": "Assets\\Scripts\\Managers\\BoardManager.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAANAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-20T15:00:59.009Z"
+              "WhenOpened": "2025-09-20T15:00:59.009Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -835,7 +845,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 30,
+              "DocumentIndex": 32,
               "Title": "StatHandler.cs",
               "DocumentMoniker": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\Components\\StatHandler.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Components\\StatHandler.cs",
@@ -847,19 +857,20 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 10,
               "Title": "TurnManager.cs",
               "DocumentMoniker": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\Managers\\TurnManager.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Managers\\TurnManager.cs",
               "ToolTip": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\Managers\\TurnManager.cs",
               "RelativeToolTip": "Assets\\Scripts\\Managers\\TurnManager.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAnAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADQAAAA8AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-03T15:18:16.18Z"
+              "WhenOpened": "2025-07-03T15:18:16.18Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 29,
+              "DocumentIndex": 31,
               "Title": "UnitStatsSO.cs",
               "DocumentMoniker": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\ScriptableObjects\\UnitStatsSO.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\ScriptableObjects\\UnitStatsSO.cs",
@@ -883,7 +894,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 28,
+              "DocumentIndex": 30,
               "Title": "DeckManager.cs",
               "DocumentMoniker": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\Managers\\DeckManager.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Managers\\DeckManager.cs",
@@ -895,7 +906,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 49,
+              "DocumentIndex": 50,
               "Title": "CameraController.cs",
               "DocumentMoniker": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\UI\\CameraController.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\UI\\CameraController.cs",
@@ -955,7 +966,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 27,
+              "DocumentIndex": 29,
               "Title": "PieceDataSO.cs",
               "DocumentMoniker": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\ScriptableObjects\\PieceDataSO.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\ScriptableObjects\\PieceDataSO.cs",
@@ -967,7 +978,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 52,
+              "DocumentIndex": 53,
               "Title": "UnitInfoPanel.cs",
               "DocumentMoniker": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\UI\\UnitInfoPanel.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\UI\\UnitInfoPanel.cs",
@@ -979,7 +990,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 50,
+              "DocumentIndex": 51,
               "Title": "SkillTooltipUI.cs",
               "DocumentMoniker": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\UI\\SkillTooltipUI.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\UI\\SkillTooltipUI.cs",
@@ -1087,7 +1098,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 51,
+              "DocumentIndex": 52,
               "Title": "EnemyInfoPanel.cs",
               "DocumentMoniker": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\UI\\EnemyInfoPanel.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\UI\\EnemyInfoPanel.cs",
@@ -1099,7 +1110,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 26,
+              "DocumentIndex": 28,
               "Title": "SkillTooltipHandler.cs",
               "DocumentMoniker": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\UI\\SkillTooltipHandler.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\UI\\SkillTooltipHandler.cs",
@@ -1111,19 +1122,20 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 3,
               "Title": "GameManager.cs",
               "DocumentMoniker": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\Managers\\GameManager.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Managers\\GameManager.cs",
               "ToolTip": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\Managers\\GameManager.cs",
               "RelativeToolTip": "Assets\\Scripts\\Managers\\GameManager.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB0AAAAnAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAA8AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-04T16:31:15.18Z"
+              "WhenOpened": "2025-07-04T16:31:15.18Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 23,
               "Title": "UIManager.cs",
               "DocumentMoniker": "D:\\Program Files\\Unity\\Projects\\MagicChess\\Assets\\Scripts\\UI\\UIManager.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\UI\\UIManager.cs",

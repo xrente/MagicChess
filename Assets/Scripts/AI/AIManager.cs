@@ -215,6 +215,7 @@ public class AIManager : MonoBehaviour
     private void Start()
     {
         TrySubscribeToTurnManager();
+        StartCoroutine(DelayedGameStart());
     }
 
     private void TrySubscribeToTurnManager()
@@ -231,6 +232,22 @@ public class AIManager : MonoBehaviour
         {
             if (waitForTMCoroutine == null)
                 waitForTMCoroutine = StartCoroutine(WaitForTurnManagerAndSubscribe());
+        }
+    }
+
+    private IEnumerator DelayedGameStart()
+    {
+        yield return new WaitForSeconds(0.5f);
+
+        if (DataCollector.Instance != null)
+        {
+            DataCollector.Instance.ResetForNewGame();
+            string whiteConfig = GetConfigString(0);
+            string blackConfig = GetConfigString(1);
+            int seed = Random.Range(int.MinValue, int.MaxValue);
+
+            DataCollector.Instance.StartGame(whiteConfig, blackConfig, seed);
+            Debug.Log($"Game recording started. White: {whiteConfig}, Black: {blackConfig}");
         }
     }
 
@@ -283,7 +300,6 @@ public class AIManager : MonoBehaviour
             case AIStrategy.Simple:
                 yield return RunSimpleAITurn();
                 break;
-
             case AIStrategy.Minimax:
                 yield return RunMinimaxAITurn();
                 break;
@@ -292,9 +308,27 @@ public class AIManager : MonoBehaviour
         LoggerManager.Instance?.LogInfo("===== AI TURN END =====");
         if (activeSettings.ActionDelay > 0f) yield return new WaitForSeconds(0.2f);
 
+        // Проверяем, закончилась ли игра после этого хода
+        //CheckAndEndGameIfFinished();
+
         // Завершаем ход
         TurnManager.Instance.EndTurn();
         busy = false;
+    }
+
+    private void CheckAndEndGameIfFinished()
+    {
+        // Проверяем через BoardManager или GameState
+        var currentState = GameState.CaptureCurrentState();
+
+        if (currentState.IsGameOver && currentState.WinningTeam.HasValue)
+        {
+            int winner = currentState.WinningTeam.Value;
+            Debug.Log($"Game over! Winner: team {winner}");
+
+            // Завершаем запись игры
+            DataCollector.Instance?.EndGame(winner);
+        }
     }
 
     /// <summary>
@@ -718,6 +752,33 @@ public class AIManager : MonoBehaviour
         }
 
         Debug.Log($"AIManager configuration updated from {newConfig.name}");
+    }
+
+    // В AIManager.cs добавить:
+    private string GetConfigString(int team)
+    {
+        if (team == aiTeam)
+        {
+            return $"Minimax_d{activeSettings.SearchDepth}_tt{activeSettings.UseTranspositionTable}_id{activeSettings.UseIterativeDeepening}";
+        }
+        else
+        {
+            // Получить конфиг противника (нужно реализовать или передать через GameManager)
+            return "OpponentConfig";
+        }
+    }
+
+    private bool IsGameOver()
+    {
+        // Проверить через BoardManager или GameState
+        return GameManager.Instance.IsGameOver();
+    }
+
+    private int DetermineWinner()
+    {
+        // Определить победителя (0 - белые, 1 - черные)
+        // Можно использовать GameState.WinningTeam или проверку королей
+        return GameState.Instance?.WinningTeam ?? -1;
     }
 
     /// <summary>

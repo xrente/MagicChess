@@ -21,13 +21,23 @@ public class GameManager : MonoBehaviour
         gameOver = true;
 
         string winner = loserTeam == 0 ? "Чёрные" : "Белые";
-        Debug.Log($"Игра окончена! Победили {winner}");
+
+        int winner2 = 1 - loserTeam; // Противоположная команда
+        Debug.Log($"King captured! Winner: team {winner2}");
+
+        DataCollector.Instance?.EndGame(winner2);
+
 
         // Блокируем ввод (переход в пассивный режим)
         Time.timeScale = 0;
 
         // Можно показать UI
         UIManager.Instance.ShowGameOver(winner);
+    }
+
+    public bool IsGameOver()
+    {
+        return gameOver;
     }
 
     public void RestartGame()

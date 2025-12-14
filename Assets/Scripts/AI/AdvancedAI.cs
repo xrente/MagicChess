@@ -171,6 +171,9 @@ public class AdvancedAI : MonoBehaviour
             yield break;
         }
 
+        // Логируем данные перед выполнением
+        LogMoveData(searchInfo, searchInfo.BestMove);
+
         yield return ExecuteSingleMove(searchInfo.BestMove);
     }
 
@@ -1377,6 +1380,35 @@ public class AdvancedAI : MonoBehaviour
 
         var searchInfo = tempMinimax.FindBestMove(currentState, aiTeam);
         return searchInfo?.BestMove ?? default;
+    }
+
+    private void LogMoveData(MinimaxAI.SearchInfo searchInfo, GameMove move)
+    {
+        if (DataCollector.Instance == null) return;
+
+        // Проверяем, была ли это атака и привела ли она к взятию
+        bool isCapture = false;
+        if (move.Type == GameMove.MoveType.Attack)
+        {
+            var target = GameState.CaptureCurrentState().GetPieceAt(move.To);
+            isCapture = target != null && !target.IsAlive;
+        }
+
+        var data = new DataCollector.MoveData
+        {
+            team = aiTeam,
+            from = move.From,
+            to = move.To,
+            moveType = move.Type,
+            isCapture = isCapture,
+            eval = searchInfo.BestScore,
+            nodes = searchInfo.NodesVisited,
+            searchTime = searchInfo.SearchTime,
+            depth = searchInfo.DepthReached,
+            remainingStamina = TurnManager.Instance?.GetCurrentStamina() ?? 0
+        };
+
+        DataCollector.Instance.RecordMove(data);
     }
 
     // Также обновляем CaptureCurrentState для лучшей производительности:

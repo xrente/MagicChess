@@ -12,10 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ddd67b661a47b440834999875ed3a9c, type: 3}
   m_Name: Queen_LSword_Stats
   m_EditorClassIdentifier: 
-  maxHealth: 85
-  armor: 0
+  maxHealth: 100
   damage: 35
-  maxMana: 50
+  maxMana: 0
   attackType: 0
   moveCost: 3
   attackCost: 3

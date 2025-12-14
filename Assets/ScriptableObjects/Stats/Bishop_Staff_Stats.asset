@@ -13,11 +13,10 @@ MonoBehaviour:
   m_Name: Bishop_Staff_Stats
   m_EditorClassIdentifier: 
   maxHealth: 35
-  armor: 0
   damage: 25
-  maxMana: 75
+  maxMana: 0
   attackType: 1
   moveCost: 3
   attackCost: 2
   physicalResistance: 0
-  magicResistance: 30
+  magicResistance: 0

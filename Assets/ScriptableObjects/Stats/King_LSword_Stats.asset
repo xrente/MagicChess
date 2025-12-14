@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: King_LSword_Stats
   m_EditorClassIdentifier: 
   maxHealth: 150
-  armor: 0
   damage: 20
-  maxMana: 30
+  maxMana: 0
   attackType: 0
   moveCost: 1
   attackCost: 2

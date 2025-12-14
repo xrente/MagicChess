@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: Knight_Mace_Stats
   m_EditorClassIdentifier: 
   maxHealth: 65
-  armor: 0
   damage: 25
-  maxMana: 15
+  maxMana: 0
   attackType: 0
   moveCost: 2
   attackCost: 2

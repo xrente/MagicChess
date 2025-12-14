@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: Pawn_Swords_Stats
   m_EditorClassIdentifier: 
   maxHealth: 40
-  armor: 0
   damage: 20
-  maxMana: 10
+  maxMana: 0
   attackType: 0
   moveCost: 2
   attackCost: 2

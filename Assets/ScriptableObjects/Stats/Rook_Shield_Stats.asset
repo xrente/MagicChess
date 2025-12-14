@@ -13,11 +13,10 @@ MonoBehaviour:
   m_Name: Rook_Shield_Stats
   m_EditorClassIdentifier: 
   maxHealth: 100
-  armor: 0
-  damage: 12
-  maxMana: 15
+  damage: 15
+  maxMana: 0
   attackType: 0
   moveCost: 2
   attackCost: 1
-  physicalResistance: 20
-  magicResistance: 10
+  physicalResistance: 0
+  magicResistance: 0

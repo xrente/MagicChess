@@ -1,0 +1,5 @@
+gameId,datetime,whiteConfig,blackConfig,winner,totalMoves,avgNodes,avgTime,avgDepth,seed
+-1269596920,2025-12-09 15:07:57,OpponentConfig,Minimax_d2_ttTrue_idTrue,1,308,191,1538.3,2.2,1226296709
+972734196,2025-12-11 17:46:19,OpponentConfig,Minimax_d2_ttTrue_idTrue,-1,2,20,2192.5,1.5,-630205846
+1744095775,2025-12-11 17:48:03,OpponentConfig,Minimax_d2_ttTrue_idTrue,-1,2,20,2237.0,1.5,-1446442418
+1880602273,2025-12-11 17:48:19,OpponentConfig,Minimax_d2_ttTrue_idTrue,-1,0,0,0.0,0.0,1020629586

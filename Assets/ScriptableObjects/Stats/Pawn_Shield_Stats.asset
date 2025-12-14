@@ -12,12 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ddd67b661a47b440834999875ed3a9c, type: 3}
   m_Name: Pawn_Shield_Stats
   m_EditorClassIdentifier: 
-  maxHealth: 40
-  armor: 0
-  damage: 11
-  maxMana: 10
+  maxHealth: 20
+  damage: 10
+  maxMana: 0
   attackType: 0
   moveCost: 2
   attackCost: 1
-  physicalResistance: 30
+  physicalResistance: 0
   magicResistance: 0
